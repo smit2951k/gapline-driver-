@@ -77,9 +77,13 @@ function startRound(m: Match) {
   m.started = performance.now();
   m.ticks = 0;
   for (const s of m.seats) {
-    s.race = s.user.passenger
-      ? undefined
-      : new Race("Quick Race", s.user.car, m.track);
+    if (s.user.passenger) {
+      s.race = undefined;
+    } else {
+      const race = new Race("Quick Race", s.user.car, m.track);
+      race.respawnOnCrash = true;
+      s.race = race;
+    }
     s.input = { ...controls };
     s.ready = false;
     s.watch = 0;
@@ -109,6 +113,9 @@ function snapshot(m: Match) {
         message,
         notice,
         steer,
+        crashes,
+        recover,
+        grace,
         traffic,
       } = target.race;
       frame = {
@@ -124,6 +131,9 @@ function snapshot(m: Match) {
           message,
           notice,
           steer,
+          crashes,
+          recover,
+          grace,
         },
         traffic: [],
       };
@@ -211,6 +221,8 @@ export function attachRooms(server: HttpServer) {
       socket.destroy();
       return;
     }
+    if ("setNoDelay" in socket && typeof socket.setNoDelay === "function")
+      socket.setNoDelay(true);
     wss.handleUpgrade(req, socket, head, (ws) =>
       wss.emit("connection", ws, req),
     );
@@ -330,7 +342,7 @@ export function attachRooms(server: HttpServer) {
   const timer = setInterval(() => {
     const now = performance.now();
     for (const room of rooms.values()) update(room, now);
-  }, 1000 / 30);
+  }, 1000 / 50);
   const alive = new WeakSet<WebSocket>();
   wss.on("connection", (ws) => {
     alive.add(ws);

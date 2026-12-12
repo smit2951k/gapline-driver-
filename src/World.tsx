@@ -144,16 +144,18 @@ function Rival({ user, r, fleet }: { user: Member; r: Race; fleet: T.Group }) {
       car.visible = false;
       return;
     }
-    const gap = rival.d - r.d;
-    const fade = clamp((Math.hypot(gap, (rival.x - r.x) * 2) - 1.8) / 4, 0, 1);
+    const rivalD = rival.d + rival.v * stream.elapsed;
+    const rivalX = clamp(rival.x + rival.vx * stream.elapsed, -7.65, 7.65);
+    const gap = rivalD - r.d;
+    const fade = clamp((Math.hypot(gap, (rivalX - r.x) * 2) - 1.8) / 4, 0, 1);
     const smooth = car.visible ? 1 - Math.exp(-dt * 32) : 1;
     car.visible = fade > 0 && gap > -55 && gap < 225;
     if (!car.visible) return;
     mat.opacity = fade * 0.44;
     car.position.x +=
-      (center(rival.d, r.track) + rival.x - car.position.x) * smooth;
-    car.position.z += (-rival.d - car.position.z) * smooth;
-    car.rotation.y = heading(rival.d, r.track) - rival.vx * 0.012;
+      (center(rivalD, r.track) + rivalX - car.position.x) * smooth;
+    car.position.z += (-rivalD - car.position.z) * smooth;
+    car.rotation.y = heading(rivalD, r.track) - rival.vx * 0.012;
   });
   return <primitive object={model.car} />;
 }
@@ -250,7 +252,7 @@ function Course({ race: r, color }: { race: Race; color: string }) {
     }
     const cam = camera as T.PerspectiveCamera;
     if (room) {
-      raceOnline(r, driveInput(r));
+      raceOnline(r, driveInput(r), dt);
       if (!paused) audio(r);
     } else if (!paused) {
       bank.current += Math.min(0.15, dt);
@@ -275,7 +277,9 @@ function Course({ race: r, color }: { race: Race; color: string }) {
       cover = Math.min(cover, Math.abs(d - tunnel));
     sun.current.intensity =
       0.18 + (night ? 0.54 : 2.02) * clamp((cover - 76) / 10, 0, 1);
-    vehicle.visible = !cameraIn;
+    vehicle.visible =
+      !cameraIn &&
+      (r.grace <= 0 || r.recover > 0 || Math.floor(r.grace * 12) % 2 === 0);
     vehicle.rotation.y = yaw - r.vx * 0.012;
     shell.rotation.z = -r.vx * 0.004;
     shell.rotation.x = r.braking ? 0.022 : 0;

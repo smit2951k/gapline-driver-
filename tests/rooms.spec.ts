@@ -1,9 +1,25 @@
 import { test, expect, type Page } from "@playwright/test";
 import WebSocket from "ws";
+import { Race, controls } from "../src/sim.ts";
 import type { Room, Frame } from "../src/protocol.ts";
 
 test.use({ channel: "chromium" });
-test("Two drivers, a passenger, live switching, results and rematch", async ({
+test("Room crash restarts from the crash point in simulation", () => {
+  const r = new Race("Quick Race", 0, "valley");
+  r.respawnOnCrash = true;
+  for (let i = 0; i < 1500 && r.crashes === 0; i++) r.tick(controls);
+  expect(r.crashes).toBe(1);
+  expect(r.impact).toBe("Traffic");
+  expect(r.status).toBe("running");
+  const crashD = r.d;
+  expect(crashD).toBeGreaterThan(200);
+  expect(r.v).toBe(0);
+  for (let i = 0; i < 180; i++) r.tick(controls);
+  expect(r.status).toBe("running");
+  expect(r.d).toBeGreaterThan(crashD);
+});
+
+test("Two drivers, a passenger, live switching, and crash respawn", async ({
   browser,
   page,
 }) => {
@@ -50,13 +66,24 @@ test("Two drivers, a passenger, live switching, results and rematch", async ({
   await expect(guest.locator(".dash")).toBeVisible();
   await expect(page.locator(".live")).toContainText("P1 / 2");
   await page.keyboard.down("a");
-  await expect(page.locator(".live")).toContainText("Crashed", {
+  await expect(page.locator(".notice")).toContainText("Barrier hit", {
     timeout: 10000,
   });
-  await expect(guest.getByText("Race results")).toBeVisible({ timeout: 16000 });
-  await expect(guest.getByText("389 pts", { exact: false })).toBeVisible();
-  await button(page, /Race again/).click();
-  await expect(guest.getByRole("progressbar")).toBeVisible();
+  await page.keyboard.up("a");
+  const atCrash = Number(
+    await page.getByRole("progressbar").getAttribute("aria-valuenow"),
+  );
+  expect(atCrash).toBeGreaterThan(0);
+  await expect(page.locator(".live")).toContainText("/ 2");
+  await expect
+    .poll(
+      async () =>
+        Number(
+          await page.getByRole("progressbar").getAttribute("aria-valuenow"),
+        ),
+      { timeout: 6000 },
+    )
+    .toBeGreaterThan(atCrash + 20);
   await page.close();
   await guest.keyboard.press("Escape");
   await button(guest, /Leave room/).click();
@@ -65,7 +92,7 @@ test("Two drivers, a passenger, live switching, results and rematch", async ({
   await Promise.all([other.close(), guest.close()]);
 });
 
-test("Twelve synchronized drivers, room capacity, host transfer and server collision", async ({
+test("Twelve synchronized drivers, room capacity, host transfer and crash respawn", async ({
   baseURL,
 }) => {
   const clients: WebSocket[] = [];
@@ -118,13 +145,21 @@ test("Twelve synchronized drivers, room capacity, host transfer and server colli
     host.ws.close();
     await expect.poll(() => group[0].room.host).not.toBe(host.room.self);
     await expect
-      .poll(() => group[0].room.phase, { timeout: 14000 })
-      .toBe("results");
-    expect(
-      group[0].room.board.every(
-        (d) => d.status === "crash" && d.impact === "Traffic",
-      ),
-    ).toBe(true);
+      .poll(() => group[0].frame?.details.crashes ?? 0, { timeout: 14000 })
+      .toBeGreaterThanOrEqual(1);
+    const crashD = group[0].frame!.board.find(
+      (d) => d.id === group[0].room.self,
+    )!.d;
+    expect(group[0].frame!.board.every((d) => d.status === "running")).toBe(
+      true,
+    );
+    await expect
+      .poll(
+        () =>
+          group[0].frame!.board.find((d) => d.id === group[0].room.self)!.d,
+        { timeout: 6000 },
+      )
+      .toBeGreaterThan(crashD + 15);
   } finally {
     for (const ws of clients) ws.close();
   }

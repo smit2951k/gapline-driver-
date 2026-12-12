@@ -43,6 +43,9 @@ export type Frame = {
     | "message"
     | "notice"
     | "steer"
+    | "crashes"
+    | "recover"
+    | "grace"
   >;
   traffic: number[][];
 };

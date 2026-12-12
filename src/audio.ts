@@ -11,7 +11,8 @@ const pass = clip("pass", 0.5),
   beep = clip("beep", 0.46),
   finish = clip("finish", 0.65);
 let count = 4,
-  passes = 0;
+  passes = 0,
+  crashes = 0;
 useGame.subscribe(({ save, page, race }, prev) => {
   Howler.mute(!save.sound);
   if (page !== "race") {
@@ -21,6 +22,7 @@ useGame.subscribe(({ save, page, race }, prev) => {
   } else if (race !== prev.race) {
     count = 4;
     passes = 0;
+    crashes = 0;
     hit.stop();
     finish.stop();
   }
@@ -38,6 +40,10 @@ export function audio(r: Race) {
   if (passes !== r.passes) {
     passes = r.passes;
     pass.play();
+  }
+  if (crashes !== r.crashes) {
+    crashes = r.crashes;
+    if (crashes > 0) hit.play();
   }
   const gear = Math.min(4, Math.floor(r.v / 12));
   engine.rate(0.69 + r.v * 0.023 + (r.v - 12 * gear) * 0.041);

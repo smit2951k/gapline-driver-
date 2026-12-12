@@ -85,6 +85,10 @@ export class Race {
   previous: number[] = [];
   improved = false;
   impact: "Traffic" | "Barrier" | null = null;
+  respawnOnCrash = false;
+  crashes = 0;
+  recover = 0;
+  grace = 0;
   constructor(mode: Mode = "Quick Race", car = 0, id: TrackId = "valley") {
     this.id = id;
     this.track = tracks[id];
@@ -105,6 +109,45 @@ export class Race {
       Math.floor(this.d / (this.track.length / splits)),
     );
   }
+  edgeAt(d = this.d) {
+    const position = (d % this.track.length) - this.track.works;
+    return (
+      7.65 -
+      0.62 *
+        clamp((position + 20) / 17, 0, 1) *
+        clamp((320 - position) / 17, 0, 1)
+    );
+  }
+  private crashAt(cause: "Traffic" | "Barrier", edge = this.edgeAt()) {
+    this.crashes++;
+    this.impact = cause;
+    this.v = 0;
+    this.vx = 0;
+    this.steer = 0;
+    this.braking = false;
+    this.combo = 0;
+    this.chain = 0;
+    this.recover = 0.55;
+    this.grace = 2.2;
+    this.message = cause + " hit · Restarting";
+    this.notice = 1.6;
+    let bestX = clamp(0, -6.2, edge - 1.2);
+    let bestClear = -1;
+    for (let lane = 0; lane < 4; lane++) {
+      const lx = clamp(laneX(lane), -6.2, edge - 1.2);
+      let minDz = Infinity;
+      for (const t of this.traffic) {
+        if (!t.active) continue;
+        if (Math.abs(t.x - lx) < 1.8)
+          minDz = Math.min(minDz, Math.abs(t.d - this.d));
+      }
+      if (minDz > bestClear) {
+        bestClear = minDz;
+        bestX = lx;
+      }
+    }
+    this.x = bestX;
+  }
   tick(input: Input) {
     if (this.status === "count") {
       this.count = Math.max(0, this.count - step);
@@ -116,6 +159,16 @@ export class Race {
     }
     if (this.status !== "running") return;
     this.time += step;
+    if (this.grace > 0) this.grace = Math.max(0, this.grace - step);
+    if (this.recover > 0) {
+      this.recover = Math.max(0, this.recover - step);
+      this.v = 0;
+      this.vx = 0;
+      this.steer = 0;
+      this.braking = false;
+      this.advanceTraffic();
+      return;
+    }
     const max = (speed[this.car] - (input.boost ? 0 : 25)) / 3.6;
     this.braking = input.brake;
     const accel = input.brake
@@ -135,17 +188,21 @@ export class Race {
       step *
       response[this.car];
     if (this.v < 0.01) this.vx = 0;
-    const position = (this.d % this.track.length) - this.track.works;
-    const edge =
-      7.65 -
-      0.62 *
-        clamp((position + 20) / 17, 0, 1) *
-        clamp((320 - position) / 17, 0, 1);
-    this.x = clamp(this.x + this.vx * step, -7.65, edge);
-    if (this.x <= -7.65 || this.x >= edge) {
-      this.impact = "Barrier";
-      this.status = "crash";
-      return;
+    const edge = this.edgeAt();
+    const nextX = this.x + this.vx * step;
+    const hitBarrier = nextX <= -7.65 || nextX >= edge;
+    this.x = clamp(nextX, -7.65, edge);
+    if (hitBarrier) {
+      if (this.grace > 0) {
+        this.vx = 0;
+      } else if (this.respawnOnCrash) {
+        this.crashAt("Barrier", edge);
+        return;
+      } else {
+        this.impact = "Barrier";
+        this.status = "crash";
+        return;
+      }
     }
     this.d += this.v * step;
     if (this.advanceTraffic()) return;
@@ -278,8 +335,13 @@ export class Race {
       }
       const extent = t.length / 2 + 2.08;
       if (Math.abs(dz) < extent) {
+        if (this.recover > 0 || this.grace > 0) continue;
         const clearance = Math.abs(this.x - t.x) - (0.95 + t.width * 0.49);
         if (clearance < 0) {
+          if (this.respawnOnCrash) {
+            this.crashAt("Traffic");
+            return true;
+          }
           this.impact = "Traffic";
           this.status = "crash";
           return true;

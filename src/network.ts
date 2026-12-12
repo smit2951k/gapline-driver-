@@ -1,4 +1,4 @@
-import { Race, clamp, type Input } from "./sim";
+import { Race, clamp, speed, handling, response, type Input } from "./sim";
 import { useGame, update, clearControls } from "./store";
 import type { Frame, Reply, Room } from "./protocol";
 
@@ -7,15 +7,19 @@ const get = useGame.getState,
 let socket: WebSocket | undefined;
 let lastInput = 0,
   stamp = 0,
-  previous: Frame | undefined;
-export const stream: { frame?: Frame } = {};
+  syncedWatch = 0;
+let lastSent = { axis: 0, brake: false, boost: false };
+export const stream: { frame?: Frame; elapsed: number } = { elapsed: 0 };
 export function sendRoom(message: object) {
   if (socket?.readyState === WebSocket.OPEN)
     socket.send(JSON.stringify(message));
 }
 function resetStream() {
-  previous = stream.frame = undefined;
+  stream.frame = undefined;
+  stream.elapsed = 0;
   lastInput = 0;
+  syncedWatch = 0;
+  lastSent = { axis: 0, brake: false, boost: false };
   clearControls();
 }
 export function leaveRoom(error?: string) {
@@ -108,10 +112,9 @@ export function joinRoom(name: string, code: string, passenger: boolean) {
       return;
     }
     const old = stream.frame;
-    previous = old?.watch === msg.watch ? old : undefined;
     stream.frame = msg;
     stamp = performance.now();
-    if (!previous) {
+    if (old?.watch !== msg.watch) {
       const { race, room } = get();
       const driver = room?.members.find((m) => m.id === msg.watch);
       if (driver && race) {
@@ -121,31 +124,111 @@ export function joinRoom(name: string, code: string, passenger: boolean) {
     }
   };
 }
-export function raceOnline(r: Race, input: Input) {
+export function raceOnline(r: Race, input: Input, dt = 1 / 60) {
   const frame = stream.frame;
   const { room, page } = get();
   if (!frame || !room) return;
   const now = performance.now();
-  if (frame.watch === room.self && now - lastInput >= 1000 / 50) {
-    lastInput = now;
-    const axis = Number(input.right) - Number(input.left) + (input.axis || 0);
-    sendRoom({
-      type: "input",
-      axis: page === "race" ? axis : 0,
-      brake: page === "race" && input.brake,
-      boost: page === "race" && input.boost,
-    });
+  const stepDt = clamp(dt, 0, 0.05);
+  const elapsed = clamp((now - stamp) / 1000, 0, 0.15);
+  stream.elapsed = elapsed;
+  const drivingSelf = frame.watch === room.self && page === "race";
+  const axis = drivingSelf
+    ? clamp(Number(input.right) - Number(input.left) + (input.axis || 0), -1, 1)
+    : 0;
+  const brake = drivingSelf && input.brake;
+  const boost = drivingSelf && input.boost;
+  if (frame.watch === room.self) {
+    const changed =
+      brake !== lastSent.brake ||
+      boost !== lastSent.boost ||
+      Math.abs(axis - lastSent.axis) > 0.01;
+    if (
+      (changed && now - lastInput >= 1000 / 60) ||
+      now - lastInput >= 60
+    ) {
+      lastInput = now;
+      lastSent = { axis, brake, boost };
+      sendRoom({ type: "input", axis, brake, boost });
+    }
   }
   const current = frame.board.find((d) => d.id === frame.watch)!;
-  const before = previous?.board.find((d) => d.id === frame.watch) ?? current;
-  const t = clamp((now - stamp) * 0.03, 0, 1);
+  const snap =
+    syncedWatch !== frame.watch ||
+    r.crashes !== frame.details.crashes ||
+    r.status !== current.status ||
+    current.status !== "running" ||
+    frame.details.recover > 0;
+  if (snap) {
+    syncedWatch = frame.watch;
+    r.d = current.d;
+    r.x = current.x;
+    r.vx = current.vx;
+    r.v = current.v;
+    r.time = current.time;
+  } else {
+    const srvTime = current.time + elapsed;
+    const srvD = current.d + current.v * elapsed;
+    const srvV = current.v;
+    const srvVx = current.vx;
+    const srvX = clamp(current.x + current.vx * elapsed, -7.65, r.edgeAt(srvD));
+    if (drivingSelf) {
+      const max = (speed[r.car] - (boost ? 0 : 25)) / 3.6;
+      const accel = brake
+        ? -17
+        : r.v > max
+          ? -4
+          : (boost ? 12 : 9) - r.v * 0.084;
+      r.v = clamp(r.v + accel * stepDt, 0, speed[r.car] / 3.6);
+      r.vx +=
+        (axis * Math.min(r.v * 0.52, handling[r.car]) - r.vx) *
+        stepDt *
+        response[r.car];
+      if (r.v < 0.01) r.vx = 0;
+      r.x = clamp(r.x + r.vx * stepDt, -7.65, r.edgeAt(r.d));
+      r.d += r.v * stepDt;
+      r.time += stepDt;
+      if (Math.abs(srvD - r.d) > 8) {
+        r.d = srvD;
+        r.v = srvV;
+        r.time = srvTime;
+      } else {
+        const kD = 1 - Math.exp(-8 * stepDt);
+        r.d += (srvD - r.d) * kD;
+        r.v += (srvV - r.v) * kD;
+        r.time += (srvTime - r.time) * kD;
+      }
+      if (Math.abs(srvX - r.x) > 2.5) {
+        r.x = srvX;
+        r.vx = srvVx;
+      } else {
+        const kX = 1 - Math.exp(-10 * stepDt);
+        r.x += (srvX - r.x) * kX;
+        r.vx += (srvVx - r.vx) * kX;
+      }
+    } else {
+      const k = 1 - Math.exp(-18 * stepDt);
+      r.d = Math.abs(srvD - r.d) > 12 ? srvD : r.d + (srvD - r.d) * k;
+      r.x = Math.abs(srvX - r.x) > 4 ? srvX : r.x + (srvX - r.x) * k;
+      r.v += (srvV - r.v) * k;
+      r.vx += (srvVx - r.vx) * k;
+      r.time =
+        Math.abs(srvTime - r.time) > 0.5
+          ? srvTime
+          : r.time + (srvTime - r.time) * k;
+    }
+  }
   Object.assign(r, frame.details);
+  if (drivingSelf && current.status === "running" && frame.details.recover <= 0) {
+    r.steer = axis;
+    r.braking = brake;
+  }
   r.status = current.status;
   r.passes = current.passes;
   r.near = current.near;
-  for (const k of ["d", "x", "vx", "v", "time"] as const)
-    r[k] = before[k] + (current[k] - before[k]) * t;
-  for (const car of r.traffic) car.active = false;
+  r.impact = current.impact;
+  const activeSlots = new Set<number>();
+  const dtTraffic = r.time - current.time;
   for (const [
     i,
     kind,
@@ -158,12 +241,21 @@ export function raceOnline(r: Race, input: Input) {
     change,
     length,
   ] of frame.traffic) {
-    Object.assign(r.traffic[i], {
+    activeSlots.add(i);
+    const car = r.traffic[i];
+    const smoothX =
+      car.active &&
+      car.kind === kind &&
+      car.shade === shade &&
+      Math.abs(x - car.x) < 2.5
+        ? car.x + (x - car.x) * (1 - Math.exp(-22 * stepDt))
+        : x;
+    Object.assign(car, {
       active: true,
       kind,
       shade,
-      d: d - v * (current.time - r.time),
-      x,
+      d: d + v * dtTraffic,
+      x: smoothX,
       v,
       lane,
       from,
@@ -171,4 +263,7 @@ export function raceOnline(r: Race, input: Input) {
       length,
     });
   }
+  r.traffic.forEach((car, i) => {
+    if (!activeSlots.has(i)) car.active = false;
+  });
 }
