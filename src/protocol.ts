@@ -32,6 +32,7 @@ export type Room = {
 export type Frame = {
   type: "frame";
   watch: number;
+  ack?: number;
   board: Driver[];
   details: Pick<
     Race,

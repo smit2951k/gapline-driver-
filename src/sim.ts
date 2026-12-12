@@ -56,6 +56,44 @@ export type Input = typeof controls & { axis?: number };
 export const clamp = (x: number, a: number, b: number) =>
   Math.max(a, Math.min(x, b));
 export const laneX = (lane: number) => lane * 4 - 6;
+export type MotionState = {
+  car: number;
+  x: number;
+  vx: number;
+  v: number;
+  d: number;
+  steer: number;
+  braking: boolean;
+};
+export function advanceMotion(
+  s: MotionState,
+  input: Input,
+  dt: number,
+  edge: number,
+) {
+  const max = (speed[s.car] - (input.boost ? 0 : 25)) / 3.6;
+  s.braking = input.brake;
+  const accel = input.brake
+    ? -17
+    : s.v > max
+      ? -4
+      : (input.boost ? 12 : 9) - s.v * 0.084;
+  s.v = clamp(s.v + accel * dt, 0, speed[s.car] / 3.6);
+  s.steer = clamp(
+    Number(input.right) - Number(input.left) + (input.axis ?? 0),
+    -1,
+    1,
+  );
+  s.vx +=
+    (s.steer * Math.min(s.v * 0.52, handling[s.car]) - s.vx) *
+    dt *
+    response[s.car];
+  if (s.v < 0.01) s.vx = 0;
+  const nextX = s.x + s.vx * dt;
+  s.x = clamp(nextX, -7.65, edge);
+  s.d += s.v * dt;
+  return nextX <= -7.65 || nextX >= edge;
+}
 export class Race {
   readonly id: TrackId;
   readonly track: Track;
@@ -169,42 +207,24 @@ export class Race {
       this.advanceTraffic();
       return;
     }
-    const max = (speed[this.car] - (input.boost ? 0 : 25)) / 3.6;
-    this.braking = input.brake;
-    const accel = input.brake
-      ? -17
-      : this.v > max
-        ? -4
-        : (input.boost ? 12 : 9) - this.v * 0.084;
-    this.v = clamp(this.v + accel * step, 0, speed[this.car] / 3.6);
-    this.top = Math.max(this.top, this.v);
-    this.steer = clamp(
-      Number(input.right) - Number(input.left) + (input.axis ?? 0),
-      -1,
-      1,
-    );
-    this.vx +=
-      (this.steer * Math.min(this.v * 0.52, handling[this.car]) - this.vx) *
-      step *
-      response[this.car];
-    if (this.v < 0.01) this.vx = 0;
     const edge = this.edgeAt();
-    const nextX = this.x + this.vx * step;
-    const hitBarrier = nextX <= -7.65 || nextX >= edge;
-    this.x = clamp(nextX, -7.65, edge);
+    const prevD = this.d;
+    const hitBarrier = advanceMotion(this, input, step, edge);
+    this.top = Math.max(this.top, this.v);
     if (hitBarrier) {
       if (this.grace > 0) {
         this.vx = 0;
       } else if (this.respawnOnCrash) {
+        this.d = prevD;
         this.crashAt("Barrier", edge);
         return;
       } else {
+        this.d = prevD;
         this.impact = "Barrier";
         this.status = "crash";
         return;
       }
     }
-    this.d += this.v * step;
     if (this.advanceTraffic()) return;
     if (
       this.finite &&

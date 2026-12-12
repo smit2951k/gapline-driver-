@@ -106,8 +106,8 @@ export function Multiplayer() {
       ) : (
         <>
           <p>
-            Share the code with friends. Fastest finish wins. Rival cars are
-            ghosts. Traffic and barriers end your race.
+            Share the code with friends. Fastest finish wins. Watch out for
+            traffic and barriers; crashes restart from your crash spot.
           </p>
           {room.members.map((m) => (
             <div className="row" key={m.id}>

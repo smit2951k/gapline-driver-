@@ -6,6 +6,7 @@ import {
   step,
   clamp,
   controls,
+  laneX,
   paint,
   names,
   type Input,
@@ -17,6 +18,7 @@ type Seat = {
   user: Member;
   ws: WebSocket;
   input: Input;
+  ack: number;
   ready: boolean;
   watch: number;
   race?: Race;
@@ -76,15 +78,19 @@ function startRound(m: Match) {
   m.phase = "loading";
   m.started = performance.now();
   m.ticks = 0;
+  const grid = [2, 1, 3, 0];
+  let slot = 0;
   for (const s of m.seats) {
     if (s.user.passenger) {
       s.race = undefined;
     } else {
       const race = new Race("Quick Race", s.user.car, m.track);
       race.respawnOnCrash = true;
+      race.x = laneX(grid[slot++ % grid.length]);
       s.race = race;
     }
     s.input = { ...controls };
+    s.ack = 0;
     s.ready = false;
     s.watch = 0;
   }
@@ -94,7 +100,7 @@ function snapshot(m: Match) {
   const board = standings(m);
   const frames = new Map<number, Frame>();
   for (const s of m.seats) {
-    if (s.ws.bufferedAmount > 64000) continue;
+    if (s.ws.bufferedAmount > 16000) continue;
     const target = active(s)
       ? s
       : (m.seats.find((p) => p.user.id === s.watch && active(p)) ??
@@ -121,6 +127,7 @@ function snapshot(m: Match) {
       frame = {
         type: "frame",
         watch,
+        ack: target.ack,
         board,
         details: {
           count,
@@ -291,6 +298,7 @@ export function attachRooms(server: HttpServer) {
         seat = {
           ws,
           user,
+          ack: 0,
           ready: false,
           watch: 0,
           input: { ...controls },
@@ -313,6 +321,8 @@ export function attachRooms(server: HttpServer) {
       if (msg.type === "watch" && !active(seat) && Number.isInteger(msg.id))
         seat.watch = msg.id;
       if (msg.type === "input" && active(seat) && Number.isFinite(msg.axis)) {
+        if (typeof msg.seq === "number" && Number.isInteger(msg.seq))
+          seat.ack = msg.seq;
         seat.input = {
           left: false,
           right: false,
@@ -342,7 +352,7 @@ export function attachRooms(server: HttpServer) {
   const timer = setInterval(() => {
     const now = performance.now();
     for (const room of rooms.values()) update(room, now);
-  }, 1000 / 50);
+  }, 1000 / 40);
   const alive = new WeakSet<WebSocket>();
   wss.on("connection", (ws) => {
     alive.add(ws);

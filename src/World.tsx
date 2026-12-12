@@ -124,40 +124,60 @@ function PersonalBest({
   return <primitive object={model.car} />;
 }
 function Rival({ user, r, fleet }: { user: Member; r: Race; fleet: T.Group }) {
-  const model = useMemo(() => {
-    const car = fleet.getObjectByName("car" + models[user.car])!.clone();
-    const mat = new T.MeshBasicMaterial({
-      color: new T.Color(paint[user.color]).lerp(new T.Color(0xa8eeff), 0.45),
-      transparent: true,
-      depthWrite: false,
+  const car = useMemo(() => {
+    const vehicle = fleet.getObjectByName("car" + models[user.car])!.clone();
+    vehicle.traverse((o) => {
+      if (o instanceof T.Mesh && o.material.name === "paint") {
+        o.material = o.material.clone();
+        o.material.color.set(paint[user.color]);
+      }
     });
-    car.traverse((o) => {
-      if (o instanceof T.Mesh) o.material = mat;
-    });
-    return { car, mat };
+    const shadow = new T.Mesh(
+      new T.PlaneGeometry(3.8, 7.2).rotateX(-Math.PI / 2),
+      new T.MeshBasicMaterial({
+        color: 0,
+        transparent: true,
+        map: glow(),
+        opacity: 1.8,
+        depthWrite: false,
+      }),
+    );
+    shadow.position.y = 0.045;
+    vehicle.add(shadow);
+    return vehicle;
   }, [fleet, user.car, user.color]);
   useFrame((_, dt) => {
     const f = stream.frame;
     const rival = f?.board.find((d) => d.id === user.id);
-    const { car, mat } = model;
-    if (!rival || user.id === f?.watch || rival.status !== "running") {
+    if (
+      !rival ||
+      user.id === f?.watch ||
+      (rival.status !== "running" && rival.status !== "count")
+    ) {
       car.visible = false;
       return;
     }
     const rivalD = rival.d + rival.v * stream.elapsed;
     const rivalX = clamp(rival.x + rival.vx * stream.elapsed, -7.65, 7.65);
     const gap = rivalD - r.d;
-    const fade = clamp((Math.hypot(gap, (rivalX - r.x) * 2) - 1.8) / 4, 0, 1);
+    const overlap = Math.hypot(gap, (rivalX - r.x) * 2) < 1.8;
     const smooth = car.visible ? 1 - Math.exp(-dt * 32) : 1;
-    car.visible = fade > 0 && gap > -55 && gap < 225;
+    car.visible = !overlap && gap > -55 && gap < 225;
     if (!car.visible) return;
-    mat.opacity = fade * 0.44;
     car.position.x +=
       (center(rivalD, r.track) + rivalX - car.position.x) * smooth;
     car.position.z += (-rivalD - car.position.z) * smooth;
     car.rotation.y = heading(rivalD, r.track) - rival.vx * 0.012;
+    car.children[0].rotation.z = -rival.vx * 0.004;
+    for (let i = 1; i <= 4; i++) {
+      const wheel = car.children[i];
+      if (!wheel) continue;
+      wheel.rotation.order = "YXZ";
+      wheel.rotation.x = -rivalD / 0.36;
+      wheel.rotation.y = i % 2 === 1 ? -rival.vx * 0.027 : 0;
+    }
   });
-  return <primitive object={model.car} />;
+  return <primitive object={car} />;
 }
 function Course({ race: r, color }: { race: Race; color: string }) {
   const room = useGame((s) => s.room);
