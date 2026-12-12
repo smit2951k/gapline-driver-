@@ -49,7 +49,30 @@ Each course has separate records in IndexedDB. Older scores and times carry over
 
 The fastest finisher wins. Drivers who fail to finish are ranked by distance. Each driver's simulation starts with the same traffic seed and reacts to that driver's progress. Rival cars appear as non-colliding ghosts. Each passenger sees the traffic of the driver they follow. Garage XP comes from the driver's score when the round ends. Solo records stay separate.
 
-**Hosting** • The production server listens on `PORT` (default 4173). For LAN play, open the host computer's LAN address and port on the other devices. Use a single long-running Node process for Internet play, serving HTTPS through a proxy that preserves the Host header and forwards WebSocket upgrades at `/race-room`. The production server reads `dist`, `server` and the shared simulation modules in `src`. Keep those directories together. A static file host supports solo play only. Rooms live in memory until the server restarts or players leave. Room codes are for casual sessions with friends. There are no accounts, reconnect slots or persistent public leaderboards.
+**Hosting** • The production server listens on `PORT` (default 4173). For LAN play, open the host computer's LAN address and port on the other devices. Use a single long-running Node process for Internet play, serving HTTPS through a proxy that preserves the Host header and forwards WebSocket upgrades at `/race-room`. The production server reads `server`, the shared simulation modules in `src`, and optionally `dist` (when serving the frontend from the same Node process). Rooms live in memory until the server restarts or players leave. Room codes are for casual sessions with friends. There are no accounts, reconnect slots or persistent public leaderboards.
+
+### Deploying Vercel frontend + persistent Node WebSocket server
+
+Because Vercel serves the Vite app as static files and does not host long-running stateful WebSocket rooms, deploy the room server (`server/start.ts` + `server/rooms.ts` + shared `src/` files) to a persistent Node host and point the Vercel frontend at it using `VITE_ROOM_SERVER_URL`:
+
+1. **Deploy the Node WebSocket server to a persistent Node host** (for example Render, Railway, Fly.io, or a VPS with TLS):
+   - Connect the GitHub repository (`smit2951k/gapline-driver-`).
+   - Use **Node.js 22.13+** (declared in `package.json` `engines`).
+   - **Build / Install command**: `pnpm install --frozen-lockfile` (no Vite frontend build is required on the room server unless you also want it to serve `dist/`).
+   - **Start command**: `pnpm start` (runs `node --experimental-strip-types server/start.ts`).
+   - Ensure the host injects `PORT` (the server binds to `process.env.PORT || 4173`) and supports WebSocket upgrades on `/race-room`. Use `/health` (or `/`) for health checks.
+   - *(Optional)* Set `ALLOWED_ORIGINS=https://gapline-driver.vercel.app` on the Node host if you want to restrict WebSocket upgrades to your Vercel origin (leave unset to allow any origin; never put secrets in `VITE_*` variables).
+2. **Get the server's public domain**:
+   - After the Node service is running with HTTPS/TLS enabled, copy its public hostname (for example `gapline-rooms.onrender.com`).
+   - Your WebSocket URL is `wss://YOUR-PERSISTENT-SERVER-DOMAIN/race-room`.
+3. **Configure `VITE_ROOM_SERVER_URL` in Vercel**:
+   - In the Vercel Dashboard for `gapline-driver`, open **Settings → Environment Variables** (or run `vercel env add VITE_ROOM_SERVER_URL production`).
+   - Set **Name**: `VITE_ROOM_SERVER_URL`
+   - Set **Value**: `wss://YOUR-PERSISTENT-SERVER-DOMAIN/race-room`
+   - Apply it to **Production** (and **Preview** if desired). Do **not** store secrets in `VITE_*` variables, as Vite embeds them into client JavaScript.
+   - Leave `VITE_ROOM_SERVER_URL` unset locally so `pnpm dev` and `pnpm start` continue using the same-origin `/race-room` endpoint.
+4. **Redeploy the Vercel frontend**:
+   - Trigger a new production deployment in Vercel (**Deployments → Redeploy** or `git push` / `vercel --prod`) so Vite bakes the `VITE_ROOM_SERVER_URL` value into the production bundle.
 
 ## Implementation
 

@@ -60,15 +60,20 @@ function roomChange(room: Room) {
     set({ room, connecting: false, page: "race", ready: false, race });
   } else set({ room });
 }
+export function getRoomServerUrl() {
+  const configured = import.meta.env.VITE_ROOM_SERVER_URL?.trim();
+  if (configured) return configured.replace(/^http(s?):\/\//i, "ws$1://");
+  return (
+    (location.protocol === "https:" ? "wss://" : "ws://") +
+    location.host +
+    "/race-room"
+  );
+}
 export function joinRoom(name: string, code: string, passenger: boolean) {
   if (socket) return;
   const { save } = get();
   set({ connecting: true, connectionError: undefined });
-  const ws = new WebSocket(
-    (location.protocol === "https:" ? "wss://" : "ws://") +
-      location.host +
-      "/race-room",
-  );
+  const ws = new WebSocket(getRoomServerUrl());
   socket = ws;
   const timeout = setTimeout(() => {
     if (socket === ws && get().connecting)

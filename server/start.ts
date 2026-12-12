@@ -15,6 +15,12 @@ const mime: Record<string, string> = {
 };
 const server = createServer(async (req, res) => {
   const route = req.url?.split("?")[0] || "/";
+  if (route === "/health" || route === "/healthz") {
+    res
+      .writeHead(200, { "Content-Type": "application/json; charset=utf-8" })
+      .end('{"ok":true}');
+    return;
+  }
   const path = route === "/" ? "/index.html" : route;
   const type = mime[extname(path)];
   if (!type || !/^\/(assets\/)?[\w.-]+$/.test(path)) {
@@ -32,6 +38,12 @@ const server = createServer(async (req, res) => {
       })
       .end(body);
   } catch {
+    if (route === "/") {
+      res
+        .writeHead(200, { "Content-Type": "text/plain; charset=utf-8" })
+        .end("GAPLINE room server ready");
+      return;
+    }
     res.writeHead(404).end();
   }
 });

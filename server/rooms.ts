@@ -180,6 +180,22 @@ function index(n: unknown, count: number) {
     : 0;
 }
 
+function isAllowedOrigin(
+  origin: string | undefined,
+  host: string | undefined,
+) {
+  if (!origin) return true;
+  const configured = process.env.ALLOWED_ORIGINS?.trim();
+  if (!configured) return true;
+  const list = configured
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (list.includes("*")) return true;
+  const sameOrigin = host ? ["http://" + host, "https://" + host] : [];
+  return sameOrigin.includes(origin) || list.includes(origin);
+}
+
 export function attachRooms(server: HttpServer) {
   const wss = new WebSocketServer({
     noServer: true,
@@ -189,13 +205,9 @@ export function attachRooms(server: HttpServer) {
   const rooms = new Map<string, Match>();
   let serial = 0;
   server.on("upgrade", (req, socket, head) => {
-    if (req.url !== "/race-room") return;
-    if (
-      req.headers.origin &&
-      !["http://" + req.headers.host, "https://" + req.headers.host].includes(
-        req.headers.origin,
-      )
-    ) {
+    const pathname = req.url?.split("?")[0];
+    if (pathname !== "/race-room") return;
+    if (!isAllowedOrigin(req.headers.origin, req.headers.host)) {
       socket.destroy();
       return;
     }
