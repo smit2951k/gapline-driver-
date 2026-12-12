@@ -1,4 +1,4 @@
-﻿import type { Race } from "./sim.ts";
+import type { Race } from "./sim.ts";
 export type Member = {
   id: number;
   name: string;

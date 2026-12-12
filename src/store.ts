@@ -1,4 +1,4 @@
-﻿import type { Room } from "./protocol";
+import type { Room } from "./protocol";
 import { create } from "zustand";
 import { courseIds, tracks, type TrackId } from "./tracks";
 import { Race, controls, type Ghost, type Mode } from "./sim";

@@ -1,4 +1,4 @@
-﻿import {
+import {
   clamp,
   controls,
   handling,

@@ -1,4 +1,4 @@
-﻿import * as T from "three";
+import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Race } from "./sim";
 import { glow } from "./road";

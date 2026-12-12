@@ -1,4 +1,4 @@
-﻿import * as T from "three";
+import * as T from "three";
 import { save, add, box, mat, batch } from "./export.mjs";
 let seed = 10;
 const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;

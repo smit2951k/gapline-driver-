@@ -1,4 +1,4 @@
-﻿import { WebSocket, WebSocketServer } from "ws";
+import { WebSocket, WebSocketServer } from "ws";
 import { randomInt } from "node:crypto";
 import type { Server as HttpServer } from "node:http";
 import {

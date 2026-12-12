@@ -1,4 +1,4 @@
-﻿import { sendRoom, stream, raceOnline } from "./network";
+import { sendRoom, stream, raceOnline } from "./network";
 import type { Member } from "./protocol";
 import { paint } from "./sim";
 import { Cockpit } from "./Cockpit";

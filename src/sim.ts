@@ -1,4 +1,4 @@
-﻿import { tracks, type TrackId, type Track } from "./tracks.ts";
+import { tracks, type TrackId, type Track } from "./tracks.ts";
 export const names = [
   "Vektor GT",
   "Apex R",

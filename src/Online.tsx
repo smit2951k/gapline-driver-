@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { ArrowLeft, Flag, LogOut, Users, ArrowRight, Eye } from "lucide-react";
 import { useGame, open, time, format } from "./store";
 import { joinRoom, leaveRoom, sendRoom, stream } from "./network";

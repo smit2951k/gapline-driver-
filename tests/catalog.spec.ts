@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { Race, controls, clamp } from "../src/sim.ts";
 import { courseIds, tracks, regions } from "../src/tracks.ts";
 

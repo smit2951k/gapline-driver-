@@ -1,4 +1,4 @@
-﻿# GAPLINE: Highway Rush
+# GAPLINE: Highway Rush
 
 Find the gap. Own the road.
 

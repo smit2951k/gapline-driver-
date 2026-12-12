@@ -1,4 +1,4 @@
-﻿export const regions = [
+export const regions = [
   [
     "Sunset Valley",
     "Highway Valley",

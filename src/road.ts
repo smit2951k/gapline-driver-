@@ -1,4 +1,4 @@
-﻿import * as T from "three";
+import * as T from "three";
 
 import type { Track } from "./tracks";
 function curveRoad(shader: T.WebGLProgramParametersWithUniforms, track: Track) {

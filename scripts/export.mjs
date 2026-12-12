@@ -1,4 +1,4 @@
-﻿import * as T from "three";
+import * as T from "three";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import {
   mergeGeometries,

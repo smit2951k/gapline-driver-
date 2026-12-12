@@ -1,4 +1,4 @@
-﻿import { Race, clamp, type Input } from "./sim";
+import { Race, clamp, type Input } from "./sim";
 import { useGame, update, clearControls } from "./store";
 import type { Frame, Reply, Room } from "./protocol";
 

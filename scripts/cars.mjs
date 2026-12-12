@@ -1,4 +1,4 @@
-﻿import * as T from "three";
+import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { add, mat, box, batch, save } from "./export.mjs";
 const paint = mat(0x8221ef, "paint", 0.52, 0.23),

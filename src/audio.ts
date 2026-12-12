@@ -1,4 +1,4 @@
-﻿import { Howl, Howler } from "howler";
+import { Howl, Howler } from "howler";
 import type { Race } from "./sim";
 import { useGame } from "./store";
 const clip = (name: string, volume: number, loop = false) =>

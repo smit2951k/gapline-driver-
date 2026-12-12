@@ -1,4 +1,4 @@
-﻿import { Multiplayer, LiveBoard } from "./Online";
+import { Multiplayer, LiveBoard } from "./Online";
 import { stream, leaveRoom } from "./network";
 import { Users } from "lucide-react";
 import { connectControllers } from "./input";

@@ -1,4 +1,4 @@
-﻿import { writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 const hz = 24000;
 function sound(file, seconds, sample) {
   const n = Math.round(seconds * hz);

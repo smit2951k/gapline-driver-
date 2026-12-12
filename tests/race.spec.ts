@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { Race, controls, ghostFrame } from "../src/sim.ts";
 // Target lateral positions at distance markers. This replay uses only left/right.
 const route = [

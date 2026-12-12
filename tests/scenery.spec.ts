@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { tracks, regions, courseIds } from "../src/tracks.ts";
 test.use({ channel: "chromium" });
 test("Each landscape opens from the catalog and renders", async ({
