@@ -36,7 +36,7 @@ test("Each landscape opens from the catalog and renders", async ({
 });
 test("WebGL context loss offers a path back to play", async ({ page }) => {
   await page.goto("/");
-  const play = page.getByRole("button", { name: "Play", exact: true });
+  const play = page.getByRole("button", { name: "Quick Race", exact: true });
   await play.click();
   await expect(page.locator(".count")).toHaveText("3", { timeout: 20000 });
   await page.locator("canvas").evaluate((canvas) => {

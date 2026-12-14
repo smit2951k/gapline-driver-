@@ -13,8 +13,11 @@ const pass = clip("pass", 0.5),
 let count = 4,
   passes = 0,
   crashes = 0;
+Howler.volume(useGame.getState().save.volume);
+Howler.mute(!useGame.getState().save.sound);
 useGame.subscribe(({ save, page, race }, prev) => {
   Howler.mute(!save.sound);
+  if (save.volume !== prev.save.volume) Howler.volume(save.volume);
   if (page !== "race") {
     for (const h of [engine, wind, brake]) h.stop();
     if (page === "result" && prev.page === "race")

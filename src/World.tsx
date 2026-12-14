@@ -1,43 +1,78 @@
 import { sendRoom, stream, raceOnline } from "./network";
 import type { Member } from "./protocol";
-import { paint } from "./sim";
+import { paint, goblinId } from "./sim";
 import { Cockpit } from "./Cockpit";
 import { Mirror } from "./Mirror";
 import { driveInput } from "./input";
 import { audio } from "./audio";
 import { trafficModels } from "./traffic";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useGLTF, useTexture } from "@react-three/drei";
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useEffect, useLayoutEffect } from "react";
 import * as T from "three";
 import { center, heading } from "./tracks";
 import { road, glow, canvasMap } from "./road";
 import { Race, step, clamp, models, ghostFrame, type Ghost } from "./sim";
 import { useGame, result } from "./store";
 type Props = { race: Race | null; garage?: boolean; id: number; color: string };
-function playerModel(source: T.Group, index: number, color: string) {
-  const vehicle = source.getObjectByName("car" + models[index])!.clone();
+// One model lookup for the garage, race, personal ghosts and network rivals.
+// Save indices differ from GLB node numbers because traffic uses car6–car11.
+function useSource(index: number) {
+  return useGLTF(index === goblinId ? "/v12-goblin.glb" : "/fleet.glb").scene;
+}
+function animateWheel(pivot: T.Object3D, i: number, d: number, vx: number) {
+  const radius = pivot.userData.radius;
+  const spinner = radius ? pivot.children[0] : pivot;
+  pivot.rotation.order = "YXZ";
+  pivot.rotation.y = i % 2 === 0 ? -vx * 0.027 : 0;
+  spinner.rotation.x = -d / (radius || 0.36);
+}
+function fleetCar(source: T.Group, index: number) {
+  return source.getObjectByName("car" + models[index])!.clone();
+}
+function playerModel(source: T.Group, index: number) {
+  const vehicle = fleetCar(source, index);
   const shell = vehicle.children[0];
+  const goblin = index === goblinId;
+  let lamps: T.MeshStandardMaterial | undefined;
+  const finish = new T.MeshPhysicalMaterial({
+    name: "paint",
+    metalness: 0.63,
+    roughness: 0.26,
+    clearcoat: 0.82,
+    clearcoatRoughness: 0.16,
+  });
   shell.traverse((o) => {
-    if (o instanceof T.Mesh && o.material.name === "paint") {
-      o.material = o.material.clone();
-      o.material.color.set(color);
+    if (!(o instanceof T.Mesh)) return;
+    if (o.material.name === "paint") {
+      if (goblin) finish.copy(o.material);
+      o.material = finish;
+    }
+    if (goblin && o.material.name === "car_body" && o.material.emissiveMap) {
+      lamps = o.material.clone() as T.MeshStandardMaterial;
+      o.material = lamps;
     }
   });
-  const plate = canvasMap(256, 80, (c) => {
-    c.fillStyle = "#13111d";
-    c.fillRect(0, 0, 256, 80);
-    c.font = "bold italic 46px Arial";
-    c.textAlign = "center";
-    c.fillStyle = "white";
-    c.fillText("GAPLINE", 128, 56);
-  });
-  const badge = new T.Mesh(
-    new T.PlaneGeometry(0.46, 0.15),
-    new T.MeshBasicMaterial({ map: plate }),
-  );
-  badge.position.set(0, 0.59, 2.29);
-  shell.add(badge);
+  const additions: T.Mesh[] = [];
+  let badgeMaterial: T.MeshBasicMaterial | undefined;
+  if (!goblin) {
+    const plate = canvasMap(256, 80, (c) => {
+      c.fillStyle = "#13111d";
+      c.fillRect(0, 0, 256, 80);
+      c.font = "bold italic 46px Arial";
+      c.textAlign = "center";
+      c.fillStyle = "white";
+      c.fillText("GAPLINE", 128, 56);
+    });
+    const badge = new T.Mesh(
+      new T.PlaneGeometry(0.46, 0.15),
+      new T.MeshBasicMaterial({ map: plate }),
+    );
+    badge.position.set(0, 0.59, 2.29);
+    additions.push(badge);
+    badgeMaterial = badge.material;
+    shell.add(badge);
+  }
   const led = new T.MeshBasicMaterial({
     map: glow(),
     transparent: true,
@@ -46,15 +81,21 @@ function playerModel(source: T.Group, index: number, color: string) {
     depthWrite: false,
   });
   for (const s of [-1, 1]) {
-    const beam = new T.Mesh(new T.PlaneGeometry(1.46, 0.55), led);
-    beam.position.set(0.64 * s, 0.81, 2.33);
+    const beam = new T.Mesh(
+      new T.PlaneGeometry(goblin ? 0.72 : 1.46, goblin ? 0.28 : 0.55),
+      led,
+    );
+    if (goblin) beam.position.set(0.67 * s, 0.75, 2.14);
+    else beam.position.set(0.64 * s, 0.81, 2.33);
     shell.add(beam);
+    additions.push(beam);
     const pool = new T.Mesh(
       new T.PlaneGeometry(1.2, 3.7).rotateX(-Math.PI / 2),
       led,
     );
     pool.position.set(0.64 * s, 0.06, 2.68);
     vehicle.add(pool);
+    additions.push(pool);
   }
   const skid = new T.MeshBasicMaterial({
     color: 0x090911,
@@ -70,32 +111,70 @@ function playerModel(source: T.Group, index: number, color: string) {
     );
     mark.position.set(0.89 * s, 0.047, 4.25);
     vehicle.add(mark);
+    additions.push(mark);
   }
   const shadow = new T.Mesh(
     new T.PlaneGeometry(3.8, 7.2).rotateX(-Math.PI / 2),
     new T.MeshBasicMaterial({
       color: 0,
       transparent: true,
-      map: glow(),
-      opacity: 1.8,
+      // A soft chassis shadow and tighter tyre contacts share one quad.
+      map: canvasMap(256, 512, (c) => {
+        c.fillStyle = "#000";
+        c.filter = "blur(18px)";
+        c.fillRect(54, 98, 148, 316);
+        c.filter = "blur(5px)";
+        for (const x of [66, 190])
+          for (const y of [153, 359]) {
+            c.beginPath();
+            c.ellipse(x, y, 13, 23, 0, 0, 2 * Math.PI);
+            c.fill();
+          }
+      }),
+      opacity: 0.83,
       depthWrite: false,
     }),
   );
   shadow.position.y = 0.045;
   vehicle.add(shadow);
-  return { vehicle, shell, led, skid, wheels: vehicle.children.slice(1, 5) };
+  additions.push(shadow);
+  // GLTF geometry and materials are shared. Release only per-instance additions.
+  const dispose = () => {
+    finish.dispose();
+    lamps?.dispose();
+    for (const part of additions) part.geometry.dispose();
+    for (const material of [badgeMaterial, led, skid, shadow.material]) {
+      if (!material) continue;
+      material.map?.dispose();
+      material.dispose();
+    }
+  };
+  return {
+    vehicle,
+    shell,
+    led,
+    lamps,
+    skid,
+    finish,
+    dispose,
+    wheels: vehicle.children.slice(1, 5),
+  };
 }
-function PersonalBest({
-  ghost,
-  r,
-  fleet,
-}: {
-  ghost: Ghost;
-  r: Race;
-  fleet: T.Group;
-}) {
+function usePlayer(index: number, color: string) {
+  const source = useSource(index);
+  const model = useMemo(() => playerModel(source, index), [source, index]);
+  useEffect(() => model.dispose, [model]);
+  const invalidate = useThree((s) => s.invalidate);
+  useLayoutEffect(() => {
+    model.finish.color.set(color);
+    invalidate();
+  }, [color, model, invalidate]);
+  return model;
+}
+function PersonalBest({ ghost, r }: { ghost: Ghost; r: Race }) {
+  const fleet = useSource(ghost.car);
   const model = useMemo(() => {
-    const car = fleet.getObjectByName("car" + models[ghost.car])!.clone();
+    const car = fleetCar(fleet, ghost.car);
     const mat = new T.MeshBasicMaterial({
       color: 0x76e5ff,
       transparent: true,
@@ -120,12 +199,14 @@ function PersonalBest({
     mat.opacity = fade * 0.36;
     car.position.set(center(pos.d, r.track) + pos.x, 0, -pos.d);
     car.rotation.y = heading(pos.d, r.track);
+    for (let i = 0; i < 4; i++) animateWheel(car.children[i + 1], i, pos.d, 0);
   });
   return <primitive object={model.car} />;
 }
-function Rival({ user, r, fleet }: { user: Member; r: Race; fleet: T.Group }) {
+function Rival({ user, r }: { user: Member; r: Race }) {
+  const fleet = useSource(user.car);
   const car = useMemo(() => {
-    const vehicle = fleet.getObjectByName("car" + models[user.car])!.clone();
+    const vehicle = fleetCar(fleet, user.car);
     vehicle.traverse((o) => {
       if (o instanceof T.Mesh && o.material.name === "paint") {
         o.material = o.material.clone();
@@ -169,13 +250,8 @@ function Rival({ user, r, fleet }: { user: Member; r: Race; fleet: T.Group }) {
     car.position.z += (-rivalD - car.position.z) * smooth;
     car.rotation.y = heading(rivalD, r.track) - rival.vx * 0.012;
     car.children[0].rotation.z = -rival.vx * 0.004;
-    for (let i = 1; i <= 4; i++) {
-      const wheel = car.children[i];
-      if (!wheel) continue;
-      wheel.rotation.order = "YXZ";
-      wheel.rotation.x = -rivalD / 0.36;
-      wheel.rotation.y = i % 2 === 1 ? -rival.vx * 0.027 : 0;
-    }
+    for (let i = 0; i < 4; i++)
+      animateWheel(car.children[i + 1], i, rivalD, rival.vx);
   });
   return <primitive object={car} />;
 }
@@ -191,7 +267,8 @@ function Course({ race: r, color }: { race: Race; color: string }) {
         ? [r.track.sky]
         : [r.track.sky, "/fir.png"],
   );
-  const [pine, lamp, fleet] = useGLTF(["/pine.glb", "/lamp.glb", "/fleet.glb"]);
+  const [pine, lamp] = useGLTF(["/pine.glb", "/lamp.glb"]);
+  const fleet = useGLTF("/fleet.glb");
   const sky = useMemo(() => {
     if (region < 2) return atlas;
     const tile = (region - 2) % 4,
@@ -231,10 +308,7 @@ function Course({ race: r, color }: { race: Race; color: string }) {
       ),
     [pine, lamp, fir, sky, r.mode, r.track],
   );
-  const player = useMemo(
-    () => playerModel(fleet.scene, r.car, color),
-    [fleet, r.car, color],
-  );
+  const player = usePlayer(r.car, color);
   const sun = useRef<T.DirectionalLight>(null!);
   const skyMesh = useRef<T.Mesh>(null!);
   const chase = useRef(2),
@@ -304,11 +378,8 @@ function Course({ race: r, color }: { race: Race; color: string }) {
     shell.rotation.z = -r.vx * 0.004;
     shell.rotation.x = r.braking ? 0.022 : 0;
     led.opacity = r.braking ? 1.4 : 0.63;
-    wheels.forEach((wheel, i) => {
-      wheel.rotation.order = "YXZ";
-      wheel.rotation.x = -r.d / 0.36;
-      wheel.rotation.y = i % 2 === 0 ? -r.vx * 0.027 : 0;
-    });
+    if (player.lamps) player.lamps.emissiveIntensity = r.braking ? 5.5 : 1.4;
+    wheels.forEach((wheel, i) => animateWheel(wheel, i, r.d, r.vx));
     const aspect = size.width / size.height;
     chase.current += (r.x - chase.current) * (1 - Math.exp(-12 * dt));
     const fov =
@@ -344,9 +415,9 @@ function Course({ race: r, color }: { race: Race; color: string }) {
       {room?.members
         .filter((m) => !m.passenger)
         .map((m) => (
-          <Rival key={m.id} user={m} r={r} fleet={fleet.scene} />
+          <Rival key={m.id} user={m} r={r} />
         ))}
-      {r.ghost && <PersonalBest ghost={r.ghost} r={r} fleet={fleet.scene} />}
+      {r.ghost && <PersonalBest ghost={r.ghost} r={r} />}
       {night && <Headlights race={r} />}
       {cockpit && (
         <>
@@ -431,32 +502,110 @@ function Headlights({ race: r }: { race: Race }) {
   );
 }
 function Showcase({ color, id }: Props) {
-  const fleet = useGLTF("/fleet.glb"),
-    sky = useTexture("/sky.png");
-  const player = useMemo(
-    () => playerModel(fleet.scene, id, color),
-    [fleet, color, id],
-  );
+  const { gl, invalidate } = useThree();
+  const rotation = useRef(0);
+  const player = usePlayer(id, color);
+  // Studio softboxes are baked into a small reflection map. Render only on demand.
   const env = useMemo(() => {
-    const t = sky.clone();
-    t.colorSpace = T.SRGBColorSpace;
-    t.mapping = T.EquirectangularReflectionMapping;
-    t.needsUpdate = true;
-    return t;
-  }, [sky]);
-  player.led.opacity = 0.1;
+    const tex = canvasMap(1024, 512, (c) => {
+      const wall = c.createLinearGradient(0, 0, 0, 512);
+      wall.addColorStop(0, "#9aa0ad");
+      wall.addColorStop(0.43, "#383d44");
+      wall.addColorStop(0.52, "#17191c");
+      wall.addColorStop(1, "#08090b");
+      c.fillStyle = wall;
+      c.fillRect(0, 0, 1024, 512);
+      c.fillStyle = "#fff";
+      for (let i = 0; i < 4; i++) {
+        c.fillRect(20 + i * 256, 84, 198, 32);
+        c.fillRect(32 + i * 256, 177, 170, 11);
+        c.fillRect(32 + i * 256, 193, 170, 6);
+      }
+      c.fillStyle = "#ffa981";
+      c.fillRect(168, 230, 220, 9);
+    });
+    tex.mapping = T.EquirectangularReflectionMapping;
+    return tex;
+  }, []);
+  const floor = useMemo(
+    () =>
+      canvasMap(1024, 1024, (c) => {
+        c.fillStyle = "#34373c";
+        c.fillRect(0, 0, 1024, 1024);
+        for (let i = 0; i < 50000; i++) {
+          c.fillStyle = i % 2 ? "#fff1" : "#0002";
+          c.fillRect(Math.random() * 1024, Math.random() * 1024, 2, 1);
+        }
+        c.strokeStyle = "#15171b";
+        for (let i = 0; i < 1024; i += 128) {
+          c.strokeRect(i, 0, 1, 1024);
+          c.strokeRect(0, i, 1024, 1);
+        }
+        c.lineWidth = 3;
+        c.strokeStyle = "#8e8d89";
+        c.beginPath();
+        c.arc(512, 512, 260, 0, Math.PI * 2);
+        c.stroke();
+        c.lineWidth = 7;
+        c.strokeStyle = "#fc6420";
+        for (let i = 0; i < 4; i++) {
+          c.beginPath();
+          c.arc(512, 512, 249, (i * Math.PI) / 2, (i * Math.PI) / 2 + 0.43);
+          c.stroke();
+        }
+      }),
+    [],
+  );
+  useEffect(() => {
+    const canvas = gl.domElement;
+    function begin(e: PointerEvent) {
+      canvas.setPointerCapture(e.pointerId);
+    }
+    function drag(e: PointerEvent) {
+      if (!canvas.hasPointerCapture(e.pointerId)) return;
+      rotation.current += e.movementX * 0.012;
+      invalidate();
+    }
+    canvas.addEventListener("pointerdown", begin);
+    canvas.addEventListener("pointermove", drag);
+    return () => {
+      canvas.removeEventListener("pointerdown", begin);
+      canvas.removeEventListener("pointermove", drag);
+      floor.dispose();
+      env.dispose();
+    };
+  }, [gl, invalidate, env, floor]);
+  player.led.opacity = 0.23;
+  if (player.lamps) player.lamps.emissiveIntensity = 1.2;
   useFrame(({ camera, size }) => {
-    camera.position
-      .set(4.8, 2.32, 5.9)
-      .multiplyScalar(Math.max(1, (1.9 * size.height) / size.width));
-    camera.lookAt(0, 0.73, 0);
+    const factor = Math.max(1, (1.85 * size.height) / size.width);
+    camera.position.set(5.5, 2.15, 4.55).multiplyScalar(factor);
+    camera.lookAt(0, id === goblinId ? 0.81 : 0.99, 0);
+    player.vehicle.rotation.y = rotation.current;
   });
   return (
     <>
+      <color attach="background" args={["#25272d"]} />
+      <fog attach="fog" args={["#212329", 9, 15]} />
       <primitive object={env} attach="environment" />
       <primitive object={player.vehicle} />
-      <hemisphereLight intensity={2.2} />
-      <directionalLight position={[4, 5, 2]} intensity={3} />
+      <mesh rotation-x={-Math.PI / 2} position-y={-0.006}>
+        <planeGeometry args={[12, 12]} />
+        <meshStandardMaterial map={floor} metalness={0.38} roughness={0.58} />
+      </mesh>
+      <hemisphereLight intensity={0.85} groundColor="#292325" />
+      <directionalLight position={[3, 6, 4]} intensity={2.2} />
+      <directionalLight
+        position={[-4, 2, -4]}
+        color="#eff6ff"
+        intensity={2.6}
+      />
+      <pointLight
+        position={[-2, 2, 3]}
+        intensity={13}
+        color="#ff9a61"
+        distance={6}
+      />
     </>
   );
 }
@@ -473,7 +622,7 @@ export default function World(props: Props) {
         {props.race ? (
           <Course race={props.race} color={props.color} />
         ) : (
-          <Showcase key={props.id + props.color} {...props} />
+          <Showcase {...props} />
         )}
       </Canvas>
     </div>

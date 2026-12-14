@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crash Results — GAPLINE: HIGHWAY RUSH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF5708',
+        'on-primary': '#121316',
+        'primary-container': '#D54600',
+        'on-primary-container': '#080708',
+        'secondary': '#E3E0DA',
+        'on-secondary': '#121316',
+        'secondary-container': '#272930',
+        'on-secondary-container': '#F4F1EC',
+        'tertiary': '#69AFFF',
+        'on-tertiary': '#001C37',
+        'tertiary-container': '#004880',
+        'on-tertiary-container': '#D2E4FF',
+        'surface': '#121316',
+        'surface-dim': '#0B0C0E',
+        'surface-bright': '#32353E',
+        'surface-container-lowest': '#0B0C0E',
+        'surface-container-low': '#18191D',
+        'surface-container': '#1E2025',
+        'surface-container-high': '#272930',
+        'surface-container-highest': '#32353E',
+        'on-surface': '#F4F1EC',
+        'on-surface-variant': '#B4B0A8',
+        'outline': '#6E717A',
+        'outline-variant': '#2E3038',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1002',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] w-full overflow-x-hidden flex items-center justify-center p-gutter-md md:p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Subdued Highway Backdrop -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJEIRD-wRNuAsIPRSfBKRPItMaVf8vI4K0L_509ZD5BhFn1c_ZjPdscsVBYRBu_XQjedgBk4J-hBeXv8yKPD4NmBlmTh2ZmQJifuwEa4YppOqXBf7-WALymmU5ciSM3mJXmvptVWFS9EReuTCF0je3X8DjI5mkQ4UNuR-2nvfmAb0_vdanKJcRb2ihiuY3lMr7UgfCcreRDEAVL9yFd837y8Uj6jTrJ4FiF53FFX09yzV7HLkxSncArRo" alt="Highway crash aftermath" class="w-full h-full object-cover opacity-25">
+      <div class="absolute inset-0 bg-surface/85"></div>
+    </div>
+
+    <main class="relative z-10 w-full max-w-2xl bg-surface-container-low border border-error rounded p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Strong CRASHED Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-error" aria-hidden="true">warning</span>
+            <span class="font-label text-label-md text-error uppercase tracking-widest">Run Terminated</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase">CRASHED</h1>
+        </div>
+
+        <!-- Best-Record Indicator -->
+        <div class="px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">emoji_events</span>
+          <span class="font-label text-label-md uppercase">New Personal Best</span>
+        </div>
+      </header>
+
+      <!-- Telemetry Grid: Score, Distance, Time, Near Misses -->
+      <section aria-label="Crash run summary" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+        <div class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant uppercase">Final Score</span>
+          <span class="font-headline text-headline-md text-primary tabular-nums">192,400</span>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant uppercase">Distance</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums">9.6 KM</span>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant uppercase">Time</span>
+          <span class="font-mono text-mono-lg text-on-surface tabular-nums">01:42.18</span>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant uppercase">Near Misses</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums">14</span>
+        </div>
+      </section>
+
+      <!-- Instant Retry (No blocking dialogs) & Main Menu -->
+      <footer class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm pt-gutter-sm">
+        <a href="../countdown/Countdown.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-gutter-sm min-h-[56px] px-gutter-lg bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+          <span>Retry Now</span>
+        </a>
+        <a href="../main-menu/MainMenu.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[56px] px-gutter-lg bg-surface-container text-on-surface border border-outline-variant rounded font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+          <span>Main Menu</span>
+        </a>
+      </footer>
+    </main>
+  </div>
+
+
+</body></html>

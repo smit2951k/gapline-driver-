@@ -51,18 +51,19 @@ function resetStream() {
   lastSent = { axis: 0, brake: false, boost: false };
   clearControls();
 }
-export function leaveRoom(error?: string) {
+export function leaveRoom(error?: string, connectionLost = false) {
   const old = socket;
   socket = undefined;
   old?.close();
   resetStream();
   set({
-    page: error ? "Multiplayer" : "Game Modes",
+    page: error ? "Multiplayer" : get().page === "home" ? "home" : "Game Modes",
     race: null,
     ready: false,
     room: undefined,
     connecting: false,
     connectionError: error,
+    connectionLost,
   });
 }
 useGame.subscribe((state, last) => {
@@ -105,12 +106,17 @@ export function getRoomServerUrl() {
 export function joinRoom(name: string, code: string, passenger: boolean) {
   if (socket) return;
   const { save } = get();
-  set({ connecting: true, connectionError: undefined });
-  const ws = new WebSocket(getRoomServerUrl());
+  set({ connecting: true, connectionLost: false, connectionError: undefined });
+  let ws: WebSocket;
+  try {
+    ws = new WebSocket(getRoomServerUrl());
+  } catch {
+    return leaveRoom("Check the multiplayer server address.");
+  }
   socket = ws;
   const timeout = setTimeout(() => {
     if (socket === ws && get().connecting)
-      leaveRoom("The room server did not respond.");
+      leaveRoom("The room server did not respond.", true);
   }, 10000);
   ws.onopen = () => {
     if (socket === ws)
@@ -129,6 +135,7 @@ export function joinRoom(name: string, code: string, passenger: boolean) {
     if (socket === ws)
       leaveRoom(
         e.reason || "Connection lost. Check the room server and try again.",
+        true,
       );
   };
   ws.onmessage = (e) => {
@@ -237,10 +244,7 @@ export function raceOnline(r: Race, input: Input, dt = 1 / 60) {
       brake !== lastSent.brake ||
       boost !== lastSent.boost ||
       Math.abs(axis - lastSent.axis) > 0.01;
-    if (
-      (changed && now - lastInput >= 1000 / 60) ||
-      now - lastInput >= 45
-    ) {
+    if ((changed && now - lastInput >= 1000 / 60) || now - lastInput >= 45) {
       lastInput = now;
       lastSent = { axis, brake, boost };
       const id = ++seq;
@@ -294,10 +298,7 @@ export function raceOnline(r: Race, input: Input, dt = 1 / 60) {
       r.edgeAt(r.d),
     );
     r.time += stepDt;
-    if (
-      Math.abs(authTarget.d - r.d) > 25 ||
-      Math.abs(authTarget.x - r.x) > 4
-    ) {
+    if (Math.abs(authTarget.d - r.d) > 25 || Math.abs(authTarget.x - r.x) > 4) {
       r.d = authTarget.d;
       r.v = authTarget.v;
       r.x = authTarget.x;
@@ -327,7 +328,11 @@ export function raceOnline(r: Race, input: Input, dt = 1 / 60) {
         : r.time + (srvTime - r.time) * k;
   }
   Object.assign(r, frame.details);
-  if (drivingSelf && current.status === "running" && frame.details.recover <= 0) {
+  if (
+    drivingSelf &&
+    current.status === "running" &&
+    frame.details.recover <= 0
+  ) {
     r.steer = axis;
     r.braking = brake;
   }

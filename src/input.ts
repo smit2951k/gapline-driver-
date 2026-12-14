@@ -28,7 +28,10 @@ export function driveInput(r: Race) {
     : stick;
   combined.left = controls.left;
   combined.right = controls.right;
-  combined.axis = controls.left || controls.right ? 0 : aim;
+  combined.axis =
+    controls.left || controls.right
+      ? 0
+      : clamp(aim * get().save.sensitivity, -1, 1);
   combined.brake = controls.brake || trigger || mouseBrake;
   combined.boost = controls.boost || gas || mouseGas;
   return combined;
@@ -151,7 +154,13 @@ export function connectControllers() {
     if (!pressed) return;
     document.body.classList.add("pad");
     if (hit(1)) {
-      open(page === "paused" ? "race" : "home");
+      open(
+        page === "paused"
+          ? "race"
+          : page === "Settings" && race
+            ? "paused"
+            : "home",
+      );
       return;
     }
     if (page === "Garage" && (hit(4) || hit(5))) {

@@ -32,8 +32,15 @@ test("Two drivers, a passenger, live switching, and crash respawn", async ({
       errors.push(e.message);
     });
     await p.goto("/");
+    if (p === other) {
+      await button(p, /^Garage$/).click();
+      await button(p, /Previous car/).click();
+      await button(p, /Select car/).click();
+      await button(p, /Main menu/).click();
+    }
     await button(p, /Game Modes/).click();
     await button(p, /Multiplayer/).click();
+    await expect(p.locator(".status")).toHaveText("Offline");
     await p.getByLabel("Driver name").fill(name);
   };
   await Promise.all([
@@ -43,6 +50,7 @@ test("Two drivers, a passenger, live switching, and crash respawn", async ({
   ]);
   await guest.setViewportSize({ width: 390, height: 844 });
   await button(page, /Create room/).click();
+  await expect(page.locator(".status")).toHaveText("Connected");
   const code = await page.locator(".room-code strong").innerText();
   for (const p of [other, guest]) {
     await p.getByLabel("Room code").fill(code);
@@ -50,6 +58,7 @@ test("Two drivers, a passenger, live switching, and crash respawn", async ({
     await button(p, /Join room/).click();
     await expect(p.locator(".room-code strong")).toHaveText(code);
   }
+  await expect(page.getByText("V12 Goblin")).toBeVisible();
   await expect(page.getByText("3 / 12 seats")).toBeVisible();
   expect(
     await guest
@@ -86,6 +95,9 @@ test("Two drivers, a passenger, live switching, and crash respawn", async ({
     .toBeGreaterThan(atCrash + 20);
   await page.close();
   await guest.keyboard.press("Escape");
+  await button(guest, /Settings/).click();
+  await button(guest, /Paused/).click();
+  await expect(guest.getByText("Live race")).toBeVisible();
   await button(guest, /Leave room/).click();
   await expect(guest.getByText("All 72 tracks")).toBeVisible();
   expect(errors).toEqual([]);
@@ -155,12 +167,36 @@ test("Twelve synchronized drivers, room capacity, host transfer and crash respaw
     );
     await expect
       .poll(
-        () =>
-          group[0].frame!.board.find((d) => d.id === group[0].room.self)!.d,
+        () => group[0].frame!.board.find((d) => d.id === group[0].room.self)!.d,
         { timeout: 6000 },
       )
       .toBeGreaterThan(crashD + 15);
   } finally {
     for (const ws of clients) ws.close();
   }
+});
+test("Lost server connection and manual return", async ({ page }) => {
+  let drop: () => void;
+  await page.routeWebSocket("**/race-room", (ws) => {
+    drop = () => ws.close();
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: /Multiplayer lobby/ }).click();
+  await page.getByLabel("Driver name").fill("Rey");
+  await page.getByRole("button", { name: /Create room/ }).click();
+  await expect(page.locator(".status")).toHaveText("Connecting");
+  await expect.poll(() => typeof drop).toBe("function");
+  drop!();
+  await expect(page.locator(".status")).toHaveText("Connection lost");
+  await page.getByRole("button", { name: "Main menu" }).click();
+  await expect(page.locator(".status")).toHaveText("Connection lost");
+});
+
+test("A rejected room code leaves the lobby offline", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Multiplayer lobby" }).click();
+  await page.getByLabel("Room code").fill("000000");
+  await page.getByRole("button", { name: "Join room" }).click();
+  await expect(page.getByRole("alert")).toContainText("Room not found");
+  await expect(page.locator(".status")).toHaveText("Offline");
 });

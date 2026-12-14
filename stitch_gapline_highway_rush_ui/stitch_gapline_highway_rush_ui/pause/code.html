@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pause — GAPLINE: HIGHWAY RUSH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF5708',
+        'on-primary': '#121316',
+        'primary-container': '#D54600',
+        'on-primary-container': '#080708',
+        'secondary': '#E3E0DA',
+        'on-secondary': '#121316',
+        'secondary-container': '#272930',
+        'on-secondary-container': '#F4F1EC',
+        'tertiary': '#69AFFF',
+        'on-tertiary': '#001C37',
+        'tertiary-container': '#004880',
+        'on-tertiary-container': '#D2E4FF',
+        'surface': '#121316',
+        'surface-dim': '#0B0C0E',
+        'surface-bright': '#32353E',
+        'surface-container-lowest': '#0B0C0E',
+        'surface-container-low': '#18191D',
+        'surface-container': '#1E2025',
+        'surface-container-high': '#272930',
+        'surface-container-highest': '#32353E',
+        'on-surface': '#F4F1EC',
+        'on-surface-variant': '#B4B0A8',
+        'outline': '#6E717A',
+        'outline-variant': '#2E3038',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1002',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] w-full overflow-x-hidden flex items-center justify-center p-gutter-md md:p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Subdued Race Scene Visible Behind Overlay -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJEIRD-wRNuAsIPRSfBKRPItMaVf8vI4K0L_509ZD5BhFn1c_ZjPdscsVBYRBu_XQjedgBk4J-hBeXv8yKPD4NmBlmTh2ZmQJifuwEa4YppOqXBf7-WALymmU5ciSM3mJXmvptVWFS9EReuTCF0je3X8DjI5mkQ4UNuR-2nvfmAb0_vdanKJcRb2ihiuY3lMr7UgfCcreRDEAVL9yFd837y8Uj6jTrJ4FiF53FFX09yzV7HLkxSncArRo" alt="Paused highway race scene" class="w-full h-full object-cover object-center opacity-40">
+      <div class="absolute inset-0 bg-surface/75"></div>
+    </div>
+
+    <!-- Centered Pause Panel -->
+    <main class="relative z-10 w-full max-w-md bg-surface-container-low border border-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Race Suspended</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">Paused</h1>
+        </div>
+        <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">01:42.18</span>
+      </header>
+
+      <nav aria-label="Pause actions" class="flex flex-col gap-gutter-sm">
+        <a href="../race-hud/RaceHUD.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-between min-h-[52px] px-gutter-lg bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span>Resume Race</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+        </a>
+
+        <a href="../countdown/Countdown.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-between min-h-[48px] px-gutter-lg bg-surface-container text-on-surface border border-outline-variant rounded font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span>Restart</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">replay</span>
+        </a>
+
+        <a href="../settings/Settings.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-between min-h-[48px] px-gutter-lg bg-surface-container text-on-surface border border-outline-variant rounded font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span>Settings</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">tune</span>
+        </a>
+
+        <a href="../main-menu/MainMenu.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-between min-h-[48px] px-gutter-lg bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:text-on-surface hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span>Quit to Menu</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+
+</body></html>

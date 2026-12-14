@@ -3,6 +3,7 @@ import { create } from "zustand";
 import { courseIds, tracks, type TrackId } from "./tracks";
 import { Race, controls, type Ghost, type Mode } from "./sim";
 type Records = {
+  distance?: number;
   best: number;
   endless: number;
   time: number;
@@ -11,6 +12,8 @@ type Records = {
 };
 const blank = (): Records => ({ best: 0, endless: 0, time: 0, trial: [] });
 type Save = {
+  volume: number;
+  sensitivity: number;
   sound: boolean;
   car: number;
   colors: number[];
@@ -33,8 +36,10 @@ type Screen =
   | "paused"
   | "result";
 type Game = {
+  replayOf?: Race;
   room?: Room;
   connectionError?: string;
+  connectionLost?: boolean;
   connecting?: boolean;
   page: Screen;
   save: Save;
@@ -45,9 +50,11 @@ type Game = {
   offline: boolean;
 };
 const defaults: Save = {
+  volume: 1,
+  sensitivity: 1,
   sound: true,
   car: 0,
-  colors: [0, 1, 2, 3, 4, 5, 6, 2, 1],
+  colors: [0, 1, 2, 3, 4, 5, 6, 2, 1, 4],
   xp: 0,
   track: "valley",
   records: Object.fromEntries(courseIds.map((id) => [id, blank()])),
@@ -126,18 +133,29 @@ export function update(patch: Partial<Save>) {
     failed();
   }
 }
+export function resetPreferences() {
+  const { sound, volume, sensitivity, quality, cockpit, motion, showGhost } =
+    defaults;
+  update({ sound, volume, sensitivity, quality, cockpit, motion, showGhost });
+}
 export function clearControls() {
   controls.brake = controls.boost = controls.left = controls.right = false;
 }
 export function open(page: Screen) {
   clearControls();
-  set(page === "home" ? { page, race: null, ready: false } : { page });
+  set(
+    page === "home"
+      ? { page, race: null, ready: false, replayOf: undefined }
+      : { page },
+  );
 }
 export function start() {
   if (!get().loaded || get().room) return;
   clearControls();
-  const { mode, save } = get();
+  const { save, page } = get();
+  const mode = page === "home" ? "Quick Race" : get().mode;
   const race = new Race(mode, save.car, save.track);
+  if (race.finite) race.inputs = [];
   if (mode === "Time Trial") {
     const records = save.records[save.track];
     race.previous = records.trial;
@@ -145,14 +163,40 @@ export function start() {
   }
   set({
     page: "race",
+    mode,
+    replayOf: undefined,
     race,
     ready: false,
   });
 }
+export function nextRace() {
+  const { save } = get();
+  update({
+    track: courseIds[(courseIds.indexOf(save.track) + 1) % courseIds.length],
+  });
+  start();
+}
+export function replay() {
+  const { race } = get();
+  if (race?.status !== "won" || !race.inputs) return;
+  const copy = new Race(race.mode, race.car, race.id);
+  copy.playback = race.inputs;
+  copy.previous = race.previous;
+  clearControls();
+  set({ page: "race", race: copy, replayOf: race, ready: false });
+}
+export function exitReplay() {
+  const { replayOf } = get();
+  if (!replayOf) return;
+  clearControls();
+  set({ race: replayOf, page: "result", replayOf: undefined });
+}
 export function result() {
   const { race: r, save, page } = get();
   if (!r || page !== "race") return;
+  if (get().replayOf) return exitReplay();
   const record = { ...save.records[r.id] };
+  record.distance = Math.max(record.distance || 0, Math.floor(r.d));
   if (r.mode === "Time Trial") {
     r.improved =
       r.status === "won" &&

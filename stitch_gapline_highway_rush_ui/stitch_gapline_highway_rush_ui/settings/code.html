@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — GAPLINE: HIGHWAY RUSH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF5708',
+        'on-primary': '#121316',
+        'primary-container': '#D54600',
+        'on-primary-container': '#080708',
+        'secondary': '#E3E0DA',
+        'on-secondary': '#121316',
+        'secondary-container': '#272930',
+        'on-secondary-container': '#F4F1EC',
+        'tertiary': '#69AFFF',
+        'on-tertiary': '#001C37',
+        'tertiary-container': '#004880',
+        'on-tertiary-container': '#D2E4FF',
+        'surface': '#121316',
+        'surface-dim': '#0B0C0E',
+        'surface-bright': '#32353E',
+        'surface-container-lowest': '#0B0C0E',
+        'surface-container-low': '#18191D',
+        'surface-container': '#1E2025',
+        'surface-container-high': '#272930',
+        'surface-container-highest': '#32353E',
+        'on-surface': '#F4F1EC',
+        'on-surface-variant': '#B4B0A8',
+        'outline': '#6E717A',
+        'outline-variant': '#2E3038',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1002',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../main-menu/MainMenu.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md bg-surface-container text-on-surface border border-outline-variant rounded font-label uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Back</span>
+        </a>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">Settings</h1>
+      </div>
+
+      <button type="button" id="reset-defaults-btn" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md bg-surface-container-low text-on-surface-variant border border-outline-variant rounded font-label text-label-md uppercase hover:text-on-surface hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        Reset Defaults
+      </button>
+    </header>
+
+    <main class="w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <!-- Left Column: Audio, Video, Camera & Sensitivity Controls (7 cols) -->
+      <section aria-label="Game preferences" class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <!-- Graphics Quality -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface uppercase">Graphics Quality</h2>
+            <span id="gfx-value" class="font-label text-label-md text-primary uppercase">High</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-xs" role="radiogroup" aria-label="Graphics Quality">
+            <button type="button" data-gfx="Low" class="gfx-btn min-h-[44px] px-gutter-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant rounded font-label text-label-md uppercase">Low</button>
+            <button type="button" data-gfx="Medium" class="gfx-btn min-h-[44px] px-gutter-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant rounded font-label text-label-md uppercase">Medium</button>
+            <button type="button" data-gfx="High" class="gfx-btn min-h-[44px] px-gutter-sm bg-surface-container border border-primary text-on-surface rounded font-label text-label-md uppercase">High</button>
+            <button type="button" data-gfx="Ultra" class="gfx-btn min-h-[44px] px-gutter-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant rounded font-label text-label-md uppercase">Ultra</button>
+          </div>
+        </div>
+
+        <!-- Audio Sliders -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface uppercase">Audio Mix</h2>
+
+          <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase">Sound Volume</span>
+              <span id="sound-val" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">85%</span>
+            </div>
+            <input id="sound-slider" type="range" min="0" max="100" value="85" step="1" class="w-full h-2 bg-surface-container-highest rounded-full accent-primary cursor-pointer">
+          </label>
+
+          <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase">Music Volume</span>
+              <span id="music-val" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">65%</span>
+            </div>
+            <input id="music-slider" type="range" min="0" max="100" value="65" step="1" class="w-full h-2 bg-surface-container-highest rounded-full accent-primary cursor-pointer">
+          </label>
+        </div>
+
+        <!-- Camera & Sensitivity -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface uppercase">Camera Preference</h2>
+              <span id="cam-value" class="font-label text-label-md text-primary uppercase">Chase</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-xs" role="radiogroup" aria-label="Camera Preference">
+              <button type="button" data-cam="Chase" class="cam-btn min-h-[44px] px-gutter-sm bg-surface-container border border-primary text-on-surface rounded font-label text-label-md uppercase">Chase</button>
+              <button type="button" data-cam="Hood" class="cam-btn min-h-[44px] px-gutter-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant rounded font-label text-label-md uppercase">Hood</button>
+              <button type="button" data-cam="Bumper" class="cam-btn min-h-[44px] px-gutter-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant rounded font-label text-label-md uppercase">Bumper</button>
+            </div>
+          </div>
+
+          <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase">Control Sensitivity</span>
+              <span id="sens-val" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">1.2x</span>
+            </div>
+            <input id="sens-slider" type="range" min="5" max="20" value="12" step="1" class="w-full h-2 bg-surface-container-highest rounded-full accent-primary cursor-pointer">
+          </label>
+
+          <!-- Reduced Motion Toggle -->
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="reduced-motion-label" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Reduced Motion</span>
+              <span id="reduced-motion-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Minimizes camera shake, speed lines, and overlay transitions.</span>
+            </div>
+            <button id="reduced-motion-toggle" type="button" role="switch" aria-checked="false" aria-labelledby="reduced-motion-label" aria-describedby="reduced-motion-desc" class="relative inline-flex shrink-0 w-12 h-7 items-center rounded-full bg-surface-container-highest border border-outline-variant p-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span id="reduced-motion-thumb" class="inline-block w-5 h-5 rounded-full bg-on-surface-variant translate-x-0 transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Control References (5 cols) -->
+      <section aria-label="Control references" class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <!-- Keyboard & Gamepad Reference -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface uppercase">Keyboard &amp; Gamepad</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant">Accelerate</span>
+              <div class="flex items-center gap-gutter-xs">
+                <kbd class="px-gutter-sm py-gutter-xs bg-surface-container-highest border border-outline-variant rounded-sm font-mono text-mono-md text-on-surface">W / ↑</kbd>
+                <span class="font-mono text-mono-md text-on-surface-variant">RT</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant">Brake / Slow</span>
+              <div class="flex items-center gap-gutter-xs">
+                <kbd class="px-gutter-sm py-gutter-xs bg-surface-container-highest border border-outline-variant rounded-sm font-mono text-mono-md text-on-surface">S / ↓</kbd>
+                <span class="font-mono text-mono-md text-on-surface-variant">LT</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant">Steer Left / Right</span>
+              <div class="flex items-center gap-gutter-xs">
+                <kbd class="px-gutter-sm py-gutter-xs bg-surface-container-highest border border-outline-variant rounded-sm font-mono text-mono-md text-on-surface">A D / ← →</kbd>
+                <span class="font-mono text-mono-md text-on-surface-variant">L-Stick</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+              <span class="font-body text-body-md text-on-surface-variant">Switch Camera</span>
+              <div class="flex items-center gap-gutter-xs">
+                <kbd class="px-gutter-sm py-gutter-xs bg-surface-container-highest border border-primary rounded-sm font-mono text-mono-md text-on-surface">C</kbd>
+                <span class="font-mono text-mono-md text-on-surface-variant">Y / △</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs">
+              <span class="font-body text-body-md text-on-surface-variant">Pause Race</span>
+              <div class="flex items-center gap-gutter-xs">
+                <kbd class="px-gutter-sm py-gutter-xs bg-surface-container-highest border border-outline-variant rounded-sm font-mono text-mono-md text-on-surface">ESC</kbd>
+                <span class="font-mono text-mono-md text-on-surface-variant">Start</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Touch Control Reference -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface uppercase">Mobile Touch Layout</h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Auto-acceleration is active on touch devices. Use bottom-corner pads to thread lanes cleanly.
+          </p>
+          <div class="grid grid-cols-3 gap-gutter-sm p-gutter-md bg-surface-container-lowest border border-outline-variant rounded">
+            <div class="flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm bg-surface-container rounded border border-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">chevron_left</span>
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Steer Left</span>
+            </div>
+            <div class="flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm bg-surface-container rounded border border-error">
+              <span class="material-symbols-outlined text-title-md text-error" aria-hidden="true">do_not_disturb_on</span>
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Brake</span>
+            </div>
+            <div class="flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm bg-surface-container rounded border border-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">chevron_right</span>
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Steer Right</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var soundSlider = document.getElementById('sound-slider');
+      var soundVal = document.getElementById('sound-val');
+      var musicSlider = document.getElementById('music-slider');
+      var musicVal = document.getElementById('music-val');
+      var sensSlider = document.getElementById('sens-slider');
+      var sensVal = document.getElementById('sens-val');
+
+      soundSlider.addEventListener('input', function () { soundVal.textContent = soundSlider.value + '%'; });
+      musicSlider.addEventListener('input', function () { musicVal.textContent = musicSlider.value + '%'; });
+      sensSlider.addEventListener('input', function () { sensVal.textContent = (sensSlider.value / 10).toFixed(1) + 'x'; });
+
+      document.querySelectorAll('.gfx-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.gfx-btn').forEach(function (b) {
+            b.className = 'gfx-btn min-h-[44px] px-gutter-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant rounded font-label text-label-md uppercase';
+          });
+          btn.className = 'gfx-btn min-h-[44px] px-gutter-sm bg-surface-container border border-primary text-on-surface rounded font-label text-label-md uppercase';
+          document.getElementById('gfx-value').textContent = btn.getAttribute('data-gfx');
+        });
+      });
+
+      document.querySelectorAll('.cam-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.cam-btn').forEach(function (b) {
+            b.className = 'cam-btn min-h-[44px] px-gutter-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant rounded font-label text-label-md uppercase';
+          });
+          btn.className = 'cam-btn min-h-[44px] px-gutter-sm bg-surface-container border border-primary text-on-surface rounded font-label text-label-md uppercase';
+          document.getElementById('cam-value').textContent = btn.getAttribute('data-cam');
+        });
+      });
+
+      var rmToggle = document.getElementById('reduced-motion-toggle');
+      var rmThumb = document.getElementById('reduced-motion-thumb');
+      rmToggle.addEventListener('click', function () {
+        var checked = rmToggle.getAttribute('aria-checked') === 'true';
+        var next = !checked;
+        rmToggle.setAttribute('aria-checked', String(next));
+        if (next) {
+          rmToggle.className = 'relative inline-flex shrink-0 w-12 h-7 items-center rounded-full bg-primary p-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          rmThumb.className = 'inline-block w-5 h-5 rounded-full bg-on-primary translate-x-5 transition-transform duration-state-change ease-state-change';
+        } else {
+          rmToggle.className = 'relative inline-flex shrink-0 w-12 h-7 items-center rounded-full bg-surface-container-highest border border-outline-variant p-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          rmThumb.className = 'inline-block w-5 h-5 rounded-full bg-on-surface-variant translate-x-0 transition-transform duration-state-change ease-state-change';
+        }
+      });
+
+      document.getElementById('reset-defaults-btn').addEventListener('click', function () {
+        soundSlider.value = 85; soundVal.textContent = '85%';
+        musicSlider.value = 65; musicVal.textContent = '65%';
+        sensSlider.value = 12; sensVal.textContent = '1.2x';
+      });
+    })();
+  </script>
+
+
+</body></html>

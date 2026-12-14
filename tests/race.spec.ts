@@ -128,7 +128,7 @@ test("Keyboard, crash, restart, steering through 3km, persistence", async ({
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
   await page.goto("/");
-  await button("Play").click();
+  await button("Quick Race").click();
   await expect(page.getByText("Loading Highway Valley")).toBeHidden({
     timeout: 30000,
   });
@@ -137,6 +137,14 @@ test("Keyboard, crash, restart, steering through 3km, persistence", async ({
   await page.keyboard.press("c");
   await expect(page.locator(".dash")).toBeVisible();
   await page.keyboard.press("Escape");
+  await button("Settings").click();
+  const volume = page.getByRole("slider", { name: "Master volume" });
+  await volume.fill("23");
+  await expect(volume).toHaveValue("23");
+  await button("Reset defaults").click();
+  await expect(volume).toHaveValue("100");
+  await button("Camera Chase").click();
+  await button("Paused").click();
   await button("Resume").click();
   await expect(page.getByText("Crashed")).toBeVisible({ timeout: 45000 });
   await expect(page.getByText("389", { exact: true })).toBeVisible();
@@ -147,11 +155,35 @@ test("Keyboard, crash, restart, steering through 3km, persistence", async ({
   expect(run.d).toBe(3000);
   expect(run.near).toBeGreaterThan(0);
   await expect(page.getByRole("heading", { name: "Finish!" })).toBeVisible();
+  const xp = () =>
+    page.evaluate(
+      async () =>
+        (
+          await import(
+            performance
+              .getEntriesByType("resource")
+              .find((e) => e.name.includes("/src/store.ts"))!.name
+          )
+        ).useGame.getState().save.xp,
+    );
+  const earned = await xp();
+  await button("Replay").click();
+  await expect(button("Exit replay")).toBeVisible();
+  expect(await replay(page, [])).toEqual(run);
+  await expect(page.getByRole("heading", { name: "Finish!" })).toBeVisible();
+  expect(await xp()).toBe(earned);
   await button("Next race").click();
+  await expect(page.getByRole("progressbar")).toHaveAttribute(
+    "aria-valuemax",
+    "3600",
+  );
   await expect(button("Pause")).toBeVisible();
   await button("Pause").click();
   await button("Main menu").click();
   await page.reload();
+  await button("Game Modes").click();
+  await button("Highway Valley").click();
+  await button("Main menu").click();
   await expect(
     page.getByText(run.score.toLocaleString("en-US"), { exact: true }),
   ).toBeVisible();
@@ -176,7 +208,7 @@ test("Phone touch steering and view", async ({ browser }) => {
     isMobile: true,
   });
   await page.goto("http://localhost:5173");
-  await page.getByRole("button", { name: "Play" }).tap();
+  await page.getByRole("button", { name: "Quick Race" }).tap();
   await expect(page.getByText("Loading Highway Valley")).toBeHidden({
     timeout: 30000,
   });
@@ -232,11 +264,12 @@ test("Time Trial keeps all six splits separately and restores them", async ({
   });
   expect((await replay(page)).splits).toEqual(run.splits);
   await expect(page.getByText("0.00 s", { exact: true })).toBeVisible();
-  await btn("Main menu").click();
+  await page.keyboard.press("Escape");
+  await expect(btn("Quick Race")).toBeVisible();
   await page.reload();
   await expect(page.locator("footer strong")).toHaveText("0");
 });
-test("Old garage paint migrates to nine cars, each selectable with earnings", async ({
+test("Old garage paint migrates to the original nine cars, each selectable with earnings", async ({
   page,
 }) => {
   await page.goto("/");
@@ -269,7 +302,7 @@ test("Old garage paint migrates to nine cars, each selectable with earnings", as
   for (let n = 2; n <= 9; n++) {
     await btn("Next car").click();
     await expect(
-      page.getByText("Car " + n + " / 9", { exact: false }),
+      page.getByText("Car " + n + " / 10", { exact: false }),
     ).toBeVisible();
     await btn("Select car").click();
   }
@@ -283,10 +316,10 @@ test("Old garage paint migrates to nine cars, each selectable with earnings", as
   await page.getByRole("button", { name: /Quick Race/ }).click();
   await btn("Main menu").click();
   await btn("Garage").click();
-  await expect(page.getByText(/Solstice Z/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Solstice Z" })).toBeVisible();
   await expect(btn("Orange")).toHaveAttribute("aria-pressed", "true");
   await btn("Main menu").click();
-  await btn("Play").click();
+  await btn("Quick Race").click();
   await expect(page.getByText("Loading Highway Valley")).toBeHidden({
     timeout: 30000,
   });
@@ -305,7 +338,7 @@ test("Gamepad menu, analog steering, camera, mouse and disconnect", async ({
     Object.defineProperty(navigator, "getGamepads", { value: () => [pad] });
   });
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Play" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Quick Race" })).toBeEnabled();
   const press = async (i: number) =>
     page.evaluate(async (i) => {
       const btn = navigator.getGamepads()[0]!.buttons[i] as {
@@ -350,8 +383,13 @@ test("Gamepad menu, analog steering, camera, mouse and disconnect", async ({
     .poll(async () => (await state()).x, { timeout: 15000 })
     .toBeGreaterThan(2.1);
   await page.evaluate(() => {
-    (navigator.getGamepads()[0]!.axes as number[])[0] = 0;
+    const pad = navigator.getGamepads()[0]!;
+    (pad.axes as number[])[0] = 0;
+    Object.assign(pad.buttons[7], { value: 0 });
   });
+  // Give mouse input a fresh countdown even on slow software renderers.
+  await press(3);
+  await expect(page.locator(".count")).toHaveText("3");
   await page.mouse.move(450, 280);
   await page.mouse.down();
   await page.mouse.move(230, 280);
@@ -360,8 +398,7 @@ test("Gamepad menu, analog steering, camera, mouse and disconnect", async ({
   await page.mouse.down({ button: "right" });
   expect((await state()).brake).toBe(true);
   await page.mouse.up({ button: "right" });
-  await press(3);
-  await expect(page.locator(".count")).toHaveText("3");
+  expect((await state()).brake).toBe(false);
   await page.evaluate(() =>
     Object.assign(navigator.getGamepads()[0]!, { connected: false }),
   );
@@ -446,4 +483,80 @@ test("Ghost samples interpolate and expire without affecting physics", () => {
   expect(a.d).toBe(b.d);
   expect(a.score).toBe(b.score);
   expect(a.traffic).toEqual(b.traffic);
+});
+test("Goblin paint, selection, complete trial, replay and cross-car ghost", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const btn = (name: string) => page.getByRole("button", { name, exact: true });
+  const model = "**/v12-goblin.glb";
+  const trial = async () => {
+    await btn("Game Modes").click();
+    await page.getByRole("button", { name: /Time Trial/ }).click();
+    await btn("Play").click();
+    await expect(page.locator(".count")).toHaveText("3", { timeout: 25000 });
+  };
+  await page.goto("/");
+  await btn("Garage").click();
+  await expect(page.locator("canvas")).toBeVisible();
+  expect(
+    await page.evaluate(() =>
+      performance.getEntries().some((e) => e.name.endsWith("v12-goblin.glb")),
+    ),
+  ).toBe(false);
+  const downloaded = page.waitForResponse(model);
+  await btn("Previous car").click();
+  expect((await downloaded).ok()).toBe(true);
+  await expect(page.getByRole("heading", { name: "V12 Goblin" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /ollitei/ })).toBeVisible();
+  await btn("Orange").click();
+  await btn("Select car").click();
+  await page.reload();
+  await expect(page.locator("footer")).toContainText("V12 Goblin");
+  await btn("Garage").click();
+  await expect(btn("Orange")).toHaveAttribute("aria-pressed", "true");
+  await btn("Main menu").click();
+  await trial();
+  await page.keyboard.press("c");
+  await expect(page.locator(".dash")).toBeVisible();
+  await page.keyboard.press("c");
+  const run = await replay(page, [
+    [238.57058802482518, 4.6],
+    [815.1341002024801, 3.4],
+    [999.7574453753905, 4.6],
+    [1184.3843132861555, 3.4],
+    [1237.1345788441804, 4.6],
+    [1289.8850354398053, 3.4],
+    [1474.5145941486498, 4.6],
+    [1553.6369163964189, 3.4],
+    [1711.8885337294219, 4.6],
+    [1949.26428304058, 3.4],
+    [2054.764619862553, 4.6],
+    [2081.1433343089725, 3.4],
+    [2344.892824913741, 4.6],
+    [2740.5224754058945, 3.4],
+    [2872.396092095379, 4.6],
+  ]);
+  expect(run.d).toBe(3000);
+  expect(run.near).toBeGreaterThan(0);
+  await btn("Replay").click();
+  await expect(btn("Exit replay")).toBeVisible();
+  expect(await replay(page, [])).toEqual(run);
+  await btn("Main menu").click();
+  await btn("Garage").click();
+  await btn("Next car").click();
+  await btn("Select car").click();
+  await page.reload();
+  await expect(page.locator("footer")).toContainText("Vektor GT");
+  const ghostLoad = page.waitForResponse(model);
+  await trial();
+  expect((await ghostLoad).ok()).toBe(true);
+  await expect(page.locator(".target")).toContainText("Ghost");
+  await expect(page.getByRole("progressbar")).not.toHaveAttribute(
+    "aria-valuenow",
+    "0",
+    { timeout: 16000 },
+  );
+  expect(errors).toEqual([]);
 });

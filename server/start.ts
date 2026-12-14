@@ -5,6 +5,7 @@ import { attachRooms } from "./rooms.ts";
 const mime: Record<string, string> = {
   ".js": "text/javascript",
   ".css": "text/css",
+  ".txt": "text/plain; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".glb": "model/gltf-binary",
   ".wav": "audio/wav",

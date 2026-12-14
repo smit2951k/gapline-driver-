@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Modes — GAPLINE: HIGHWAY RUSH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF5708',
+        'on-primary': '#121316',
+        'primary-container': '#D54600',
+        'on-primary-container': '#080708',
+        'secondary': '#E3E0DA',
+        'on-secondary': '#121316',
+        'secondary-container': '#272930',
+        'on-secondary-container': '#F4F1EC',
+        'tertiary': '#69AFFF',
+        'on-tertiary': '#001C37',
+        'tertiary-container': '#004880',
+        'on-tertiary-container': '#D2E4FF',
+        'surface': '#121316',
+        'surface-dim': '#0B0C0E',
+        'surface-bright': '#32353E',
+        'surface-container-lowest': '#0B0C0E',
+        'surface-container-low': '#18191D',
+        'surface-container': '#1E2025',
+        'surface-container-high': '#272930',
+        'surface-container-highest': '#32353E',
+        'on-surface': '#F4F1EC',
+        'on-surface-variant': '#B4B0A8',
+        'outline': '#6E717A',
+        'outline-variant': '#2E3038',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1002',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../main-menu/MainMenu.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md bg-surface-container text-on-surface border border-outline-variant rounded font-label uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Menu</span>
+        </a>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">Game Modes</h1>
+      </div>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase hidden sm:inline">Select Circuit or Lobby</span>
+    </header>
+
+    <main class="w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl flex-1 flex flex-col gap-gutter-xl">
+      <!-- Solo Modes: Quick Race & Endless Highway -->
+      <section aria-labelledby="solo-modes-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="solo-modes-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-variant uppercase">Solo Events</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Quick Race Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative h-48 w-full bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMbYRD3SnxhCKvcr4BIsCPvxa5AAQmW7nFydm4clM5Jh07diOYdmKeaLRqoWEnQPo8L0jVglNGdG7uOwc7q5wlx-_kXeacDwOCht2ApwrFdgglZKOoBfWHv6TKYETNu-xW49ORSTfrQ1aoJkyfNoMRRleKpQ1aQPDpvARmFgjIcqHp2YpwWG3lIBsJkej4fJ0QJVnUC3WoWLFeGQ9pkTVBej6gjmI6sfPMEzDedhdcDrLkarcOgGLgayu5L8M" alt="Quick Race dusk expressway" class="w-full h-full object-cover">
+                <div class="absolute top-gutter-md left-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-success text-on-success rounded-sm font-label text-label-md uppercase">Available</span>
+                </div>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface uppercase">Quick Race</h3>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">12.0 KM SPRINT</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Point-to-point highway sprint through dense dusk traffic. Beat the target clock and clear the finish gantry.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Medal &amp; Rewards Active</span>
+              <a href="../countdown/Countdown.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-lg bg-primary text-on-primary rounded font-label uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase whitespace-nowrap">Start Quick Race</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Endless Highway Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative h-48 w-full bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJEIRD-wRNuAsIPRSfBKRPItMaVf8vI4K0L_509ZD5BhFn1c_ZjPdscsVBYRBu_XQjedgBk4J-hBeXv8yKPD4NmBlmTh2ZmQJifuwEa4YppOqXBf7-WALymmU5ciSM3mJXmvptVWFS9EReuTCF0je3X8DjI5mkQ4UNuR-2nvfmAb0_vdanKJcRb2ihiuY3lMr7UgfCcreRDEAVL9yFd837y8Uj6jTrJ4FiF53FFX09yzV7HLkxSncArRo" alt="Endless Highway four-lane road" class="w-full h-full object-cover">
+                <div class="absolute top-gutter-md left-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-success text-on-success rounded-sm font-label text-label-md uppercase">Available</span>
+                </div>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface uppercase">Endless Highway</h3>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">NO FINISH LINE</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Continuous expressway survival. Traffic density and speed escalate every 5 km—chain near misses until you crash.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Best: 42.8 KM</span>
+              <a href="../countdown/Countdown.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-lg bg-surface-container-high text-on-surface border border-outline-variant rounded font-label uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Start Endless</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Multiplayer Lobby Section -->
+      <section id="multiplayer" aria-labelledby="mp-heading" class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="mp-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface uppercase">Multiplayer Lobby</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Head-to-head highway lobbies via WebSocket relay. Connection requires an active game server.
+            </p>
+          </div>
+
+          <!-- Honest Connection Status Badge -->
+          <div id="mp-status-badge" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-sm">
+            <span id="mp-status-dot" class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+            <span id="mp-status-text" data-design-text-token="label-md" class="font-label text-label-md uppercase">Offline · Not Connected</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+          <!-- Room Code Entry -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+            <label for="room-code-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Room Code</label>
+            <input id="room-code-input" type="text" maxlength="8" placeholder="E.G. GAP-4092" class="w-full min-h-[48px] px-gutter-md bg-surface-container-lowest border border-outline-variant rounded font-mono text-mono-lg text-on-surface uppercase placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <!-- Create / Join Actions -->
+          <div class="lg:col-span-7 flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="btn-join-room" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-lg bg-primary text-on-primary rounded font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg">Join Room</span>
+            </button>
+            <button type="button" id="btn-create-room" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-lg bg-surface-container text-on-surface border border-outline-variant rounded font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg">Create Room</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Prototype UI State Preview Switcher (demonstrates UI states only; does not fake live players) -->
+        <div class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-md text-on-surface-variant uppercase">UI Connection State Preview:</span>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" data-mp-state="offline" class="mp-state-btn px-gutter-sm py-gutter-xs rounded-sm border border-primary bg-surface-container text-on-surface font-label text-label-md uppercase">Offline</button>
+            <button type="button" data-mp-state="connecting" class="mp-state-btn px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-label-md uppercase">Connecting</button>
+            <button type="button" data-mp-state="connected" class="mp-state-btn px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-label-md uppercase">Connected</button>
+            <button type="button" data-mp-state="lost" class="mp-state-btn px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-label-md uppercase">Connection Lost</button>
+          </div>
+        </div>
+
+        <!-- Contextual State Message -->
+        <div id="mp-state-message" class="p-gutter-md bg-surface-container-lowest border border-outline-variant rounded flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">cloud_off</span>
+          <p class="font-body text-body-md text-on-surface-variant">
+            No active WebSocket connection. Enter a room code or create a lobby once the multiplayer backend is running.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var badge = document.getElementById('mp-status-badge');
+      var dot = document.getElementById('mp-status-dot');
+      var text = document.getElementById('mp-status-text');
+      var msg = document.getElementById('mp-state-message');
+
+      var states = {
+        offline: {
+          badgeClass: 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-sm',
+          dotClass: 'w-2.5 h-2.5 rounded-full bg-outline',
+          label: 'Offline · Not Connected',
+          icon: 'cloud_off',
+          body: 'No active WebSocket connection. Enter a room code or create a lobby once the multiplayer backend is running.'
+        },
+        connecting: {
+          badgeClass: 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-warning text-on-warning rounded-sm',
+          dotClass: 'w-2.5 h-2.5 rounded-full bg-on-warning',
+          label: 'Connecting…',
+          icon: 'sync',
+          body: 'Opening WebSocket handshake with lobby relay. Waiting for server acknowledgement.'
+        },
+        connected: {
+          badgeClass: 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-success text-on-success rounded-sm',
+          dotClass: 'w-2.5 h-2.5 rounded-full bg-on-success',
+          label: 'Connected · Ready',
+          icon: 'check_circle',
+          body: 'Room channel open. Waiting for server-verified opponent slots before race launch.'
+        },
+        lost: {
+          badgeClass: 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-error-container text-on-error-container border border-error rounded-sm',
+          dotClass: 'w-2.5 h-2.5 rounded-full bg-error',
+          label: 'Connection Lost',
+          icon: 'wifi_off',
+          body: 'WebSocket connection dropped. Check your network and retry joining or creating a room.'
+        }
+      };
+
+      function setMpState(key) {
+        var s = states[key] || states.offline;
+        badge.className = s.badgeClass;
+        dot.className = s.dotClass;
+        text.textContent = s.label;
+        msg.innerHTML = '<span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">' + s.icon + '</span><p class="font-body text-body-md text-on-surface-variant">' + s.body + '</p>';
+
+        document.querySelectorAll('.mp-state-btn').forEach(function (b) {
+          var active = b.getAttribute('data-mp-state') === key;
+          b.className = active
+            ? 'mp-state-btn px-gutter-sm py-gutter-xs rounded-sm border border-primary bg-surface-container text-on-surface font-label text-label-md uppercase'
+            : 'mp-state-btn px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-label-md uppercase';
+        });
+      }
+
+      document.querySelectorAll('.mp-state-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMpState(btn.getAttribute('data-mp-state'));
+        });
+      });
+
+      document.getElementById('btn-join-room').addEventListener('click', function () {
+        setMpState('connecting');
+      });
+      document.getElementById('btn-create-room').addEventListener('click', function () {
+        setMpState('connecting');
+      });
+    })();
+  </script>
+
+
+</body></html>

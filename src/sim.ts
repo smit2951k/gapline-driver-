@@ -9,9 +9,12 @@ export const names = [
   "Nova RS",
   "Rift GTR",
   "Solstice Z",
+  "V12 Goblin",
 ];
-export const unlock = [0, 1400, 3800, 7000, 14000, 30000, 50000, 70000, 95000];
-export const speed = [228, 235, 240, 248, 252, 260, 268, 276, 285];
+export const unlock = [
+  0, 1400, 3800, 7000, 14000, 30000, 50000, 70000, 95000, 0,
+];
+export const speed = [228, 235, 240, 248, 252, 260, 268, 276, 285, 236];
 export const paint = [
   "#8c27ff",
   "#09bcfc",
@@ -22,9 +25,10 @@ export const paint = [
   "#353646",
 ];
 export type Mode = "Quick Race" | "Time Trial" | "Endless Highway";
-export const response = [10, 11.5, 9.6, 12, 10.8, 11.9, 10.2, 12.5, 13];
-export const models = [0, 1, 2, 3, 4, 5, 6, 12, 13];
-export const handling = [9.3, 9.6, 9.8, 10, 10.2, 10.3, 10.1, 10.4, 10.5];
+export const response = [10, 11.5, 9.6, 12, 10.8, 11.9, 10.2, 12.5, 13, 10.6];
+export const models = [0, 1, 2, 3, 4, 5, 6, 12, 13, 14];
+export const goblinId = models.indexOf(14);
+export const handling = [9.3, 9.6, 9.8, 10, 10.2, 10.3, 10.1, 10.4, 10.5, 9.35];
 export const splits = 6;
 export type Ghost = { car: number; path: Float32Array };
 export function ghostFrame(ghost: Ghost, t: number) {
@@ -94,7 +98,13 @@ export function advanceMotion(
   s.d += s.v * dt;
   return nextX <= -7.65 || nextX >= edge;
 }
+type Command = { tick: number; input: Input };
 export class Race {
+  // Solo replays record changes to controls, never positions or scores.
+  inputs?: Command[];
+  playback?: Command[];
+  private ticks = 0;
+  private cursor = 0;
   readonly id: TrackId;
   readonly track: Track;
   ghost?: Ghost;
@@ -196,6 +206,23 @@ export class Race {
       return;
     }
     if (this.status !== "running") return;
+    if (this.inputs) {
+      const prev = this.inputs.at(-1)?.input;
+      if (
+        !prev ||
+        input.left !== prev.left ||
+        input.right !== prev.right ||
+        input.boost !== prev.boost ||
+        input.brake !== prev.brake ||
+        input.axis !== prev.axis
+      )
+        this.inputs.push({ tick: this.ticks, input: { ...input } });
+    }
+    if (this.playback) {
+      if (this.playback[this.cursor + 1]?.tick === this.ticks) this.cursor++;
+      input = this.playback[this.cursor].input;
+    }
+    this.ticks++;
     this.time += step;
     if (this.grace > 0) this.grace = Math.max(0, this.grace - step);
     if (this.recover > 0) {

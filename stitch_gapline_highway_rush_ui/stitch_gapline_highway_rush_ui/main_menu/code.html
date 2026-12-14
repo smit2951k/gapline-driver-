@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Menu — GAPLINE: HIGHWAY RUSH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF5708',
+        'on-primary': '#121316',
+        'primary-container': '#D54600',
+        'on-primary-container': '#080708',
+        'secondary': '#E3E0DA',
+        'on-secondary': '#121316',
+        'secondary-container': '#272930',
+        'on-secondary-container': '#F4F1EC',
+        'tertiary': '#69AFFF',
+        'on-tertiary': '#001C37',
+        'tertiary-container': '#004880',
+        'on-tertiary-container': '#D2E4FF',
+        'surface': '#121316',
+        'surface-dim': '#0B0C0E',
+        'surface-bright': '#32353E',
+        'surface-container-lowest': '#0B0C0E',
+        'surface-container-low': '#18191D',
+        'surface-container': '#1E2025',
+        'surface-container-high': '#272930',
+        'surface-container-highest': '#32353E',
+        'on-surface': '#F4F1EC',
+        'on-surface-variant': '#B4B0A8',
+        'outline': '#6E717A',
+        'outline-variant': '#2E3038',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1002',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] w-full overflow-x-hidden flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Full-screen highway scene with player car as focal point -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMbYRD3SnxhCKvcr4BIsCPvxa5AAQmW7nFydm4clM5Jh07diOYdmKeaLRqoWEnQPo8L0jVglNGdG7uOwc7q5wlx-_kXeacDwOCht2ApwrFdgglZKOoBfWHv6TKYETNu-xW49ORSTfrQ1aoJkyfNoMRRleKpQ1aQPDpvARmFgjIcqHp2YpwWG3lIBsJkej4fJ0QJVnUC3WoWLFeGQ9pkTVBej6gjmI6sfPMEzDedhdcDrLkarcOgGLgayu5L8M" alt="Matte charcoal GT supercar speeding down a dusk multi-lane expressway" class="w-full h-full object-cover object-center">
+      <!-- Directional scrim only on left/bottom for legible typography while keeping the car & road vivid -->
+      <div class="absolute inset-0 bg-gradient-to-r from-surface/90 via-surface/55 to-surface/20"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-surface/65"></div>
+    </div>
+
+    <!-- Top Status & Telemetry Bar -->
+    <header class="relative z-10 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-block w-2 h-6 bg-primary" aria-hidden="true"></span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Season 01 · Expressway</span>
+      </div>
+
+      <!-- Multiplayer Entry Point with Honest Connection Status -->
+      <a href="../game-modes/GameModes.html#multiplayer" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface-container-low/95 border border-outline-variant rounded transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Multiplayer: Offline</span>
+        </span>
+        <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </a>
+    </header>
+
+    <!-- Main Hero & Navigation Stack -->
+    <main class="relative z-10 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl flex-1 flex flex-col justify-center">
+      <div class="max-w-xl flex flex-col gap-gutter-lg">
+        <!-- Title & Tagline -->
+        <div class="flex flex-col gap-gutter-sm">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase tracking-widest inline-block w-fit px-gutter-sm py-gutter-xs bg-surface-container-lowest/90 border-l-2 border-primary">
+            Find the gap. Own the road.
+          </p>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase tracking-tight">
+            GAPLINE:<br>HIGHWAY RUSH
+          </h1>
+        </div>
+
+        <!-- Primary & Secondary Menu Actions -->
+        <nav aria-label="Main menu" class="flex flex-col gap-gutter-sm max-w-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../countdown/Countdown.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-between gap-gutter-sm min-h-[56px] px-gutter-lg py-gutter-md bg-primary text-on-primary rounded font-label uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase">Quick Race</span>
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">play_arrow</span>
+          </a>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <a href="../garage/Garage.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md py-gutter-sm bg-surface-container text-on-surface border border-outline-variant rounded font-label uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">directions_car</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Garage</span>
+            </a>
+
+            <a href="../game-modes/GameModes.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md py-gutter-sm bg-surface-container text-on-surface border border-outline-variant rounded font-label uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">flag</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Modes</span>
+            </a>
+
+            <a href="../settings/Settings.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md py-gutter-sm bg-surface-container text-on-surface border border-outline-variant rounded font-label uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </main>
+
+    <!-- Bottom Telemetry Strip: Best Distance, Best Score, Selected Car -->
+    <footer class="relative z-10 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pb-gutter-lg">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm max-w-2xl">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low/95 border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <header>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Best Distance</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">42.8 KM</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low/95 border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <header>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Best Score</span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">184,920</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low/95 border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <header>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Selected Car</span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <p id="selected-car-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface uppercase">Apex GT-R</p>
+            <a href="../garage/Garage.html" class="font-label text-label-md text-primary uppercase hover:underline">Change</a>
+          </div>
+        </article>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var savedCar = localStorage.getItem('gapline_selected_car');
+        if (savedCar) {
+          var el = document.getElementById('selected-car-name');
+          if (el) el.textContent = savedCar;
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

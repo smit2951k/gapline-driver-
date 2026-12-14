@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Race HUD — GAPLINE: HIGHWAY RUSH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF5708',
+        'on-primary': '#121316',
+        'primary-container': '#D54600',
+        'on-primary-container': '#080708',
+        'secondary': '#E3E0DA',
+        'on-secondary': '#121316',
+        'secondary-container': '#272930',
+        'on-secondary-container': '#F4F1EC',
+        'tertiary': '#69AFFF',
+        'on-tertiary': '#001C37',
+        'tertiary-container': '#004880',
+        'on-tertiary-container': '#D2E4FF',
+        'surface': '#121316',
+        'surface-dim': '#0B0C0E',
+        'surface-bright': '#32353E',
+        'surface-container-lowest': '#0B0C0E',
+        'surface-container-low': '#18191D',
+        'surface-container': '#1E2025',
+        'surface-container-high': '#272930',
+        'surface-container-highest': '#32353E',
+        'on-surface': '#F4F1EC',
+        'on-surface-variant': '#B4B0A8',
+        'outline': '#6E717A',
+        'outline-variant': '#2E3038',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1002',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] w-full overflow-x-hidden flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Full-bleed driving scene -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJEIRD-wRNuAsIPRSfBKRPItMaVf8vI4K0L_509ZD5BhFn1c_ZjPdscsVBYRBu_XQjedgBk4J-hBeXv8yKPD4NmBlmTh2ZmQJifuwEa4YppOqXBf7-WALymmU5ciSM3mJXmvptVWFS9EReuTCF0je3X8DjI5mkQ4UNuR-2nvfmAb0_vdanKJcRb2ihiuY3lMr7UgfCcreRDEAVL9yFd837y8Uj6jTrJ4FiF53FFX09yzV7HLkxSncArRo" alt="High-speed highway chase view with traffic ahead" class="w-full h-full object-cover object-center">
+      <!-- Minimal edge scrims only; center road remains completely clear -->
+      <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-surface-container-lowest/85 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-surface-container-lowest/90 to-transparent"></div>
+    </div>
+
+    <!-- TOP HUD BAR: Score / Combo (Left), Distance & Timer (Center), Pause & Camera (Right) -->
+    <header class="relative z-10 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pt-gutter-md flex flex-wrap items-start justify-between gap-gutter-sm">
+      <!-- Score & Near-Miss Combo -->
+      <div class="flex items-center gap-gutter-sm">
+        <div class="px-gutter-md py-gutter-sm bg-surface-container-lowest/90 border border-outline-variant rounded flex flex-col">
+          <span class="font-label text-label-md text-on-surface-variant uppercase">Score</span>
+          <span id="hud-score" class="font-headline text-headline-md text-on-surface tabular-nums">48,350</span>
+        </div>
+        <div id="hud-combo-box" class="px-gutter-md py-gutter-sm bg-primary text-on-primary rounded flex flex-col items-center justify-center">
+          <span class="font-label text-label-md uppercase">Combo</span>
+          <span id="hud-combo" class="font-headline text-headline-md tabular-nums">x4</span>
+        </div>
+      </div>
+
+      <!-- Timer & Distance Remaining -->
+      <div class="px-gutter-md py-gutter-sm bg-surface-container-lowest/90 border border-outline-variant rounded flex items-center gap-gutter-lg">
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-surface-variant uppercase">Time</span>
+          <span class="font-mono text-mono-lg text-on-surface tabular-nums">01:42.18</span>
+        </div>
+        <div class="w-px h-8 bg-outline-variant" aria-hidden="true"></div>
+        <div class="flex flex-col min-w-[110px]">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant uppercase">To Finish</span>
+            <span id="hud-dist" class="font-mono text-mono-md text-primary tabular-nums">2.4 KM</span>
+          </div>
+          <div class="w-full h-1.5 bg-surface-container-highest rounded-full mt-gutter-xs overflow-hidden">
+            <div id="hud-progress" class="h-full bg-primary" style="width: 80%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera Hint (C) & Pause Button -->
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" id="cam-switch-btn" class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md bg-surface-container-lowest/90 text-on-surface border border-outline-variant rounded hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Switch camera (Press C)">
+          <kbd class="px-gutter-xs py-0.5 bg-surface-container-high border border-outline-variant rounded-sm font-mono text-mono-md text-primary">C</kbd>
+          <span id="cam-mode-label" class="font-label text-label-md uppercase">Chase Cam</span>
+        </button>
+
+        <a href="../pause/Pause.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Pause race" class="inline-flex items-center justify-center w-12 h-12 bg-surface-container-lowest/90 text-on-surface border border-outline-variant rounded transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">pause</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- CENTER FEEDBACK BANNER (Near Miss / Approaching Finish — leaves road clear) -->
+    <div class="relative z-10 flex flex-col items-center justify-start pt-gutter-md pointer-events-none gap-gutter-xs">
+      <div id="feedback-near-miss" class="px-gutter-md py-gutter-xs bg-surface-container-lowest/95 border border-primary rounded flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">bolt</span>
+        <span class="font-headline text-headline-sm text-on-surface uppercase tracking-wider">Near Miss! +500 · Combo x4</span>
+      </div>
+      <div id="feedback-finish" hidden class="px-gutter-md py-gutter-xs bg-warning text-on-warning rounded flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span>
+        <span class="font-headline text-headline-sm uppercase tracking-wider">Approaching Finish · 400M</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM HUD: Desktop Hints + Speedometer + Mobile Touch Controls -->
+    <footer class="relative z-10 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pb-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Prototype Feedback & Outcome Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" id="sim-nearmiss" class="px-gutter-sm py-gutter-xs bg-surface-container-lowest/90 border border-outline-variant rounded-sm font-label text-label-md text-on-surface-variant uppercase hover:border-primary hover:text-on-surface">
+            + Near Miss
+          </button>
+          <button type="button" id="sim-finish-warn" class="px-gutter-sm py-gutter-xs bg-surface-container-lowest/90 border border-outline-variant rounded-sm font-label text-label-md text-on-surface-variant uppercase hover:border-warning hover:text-on-surface">
+            Finish Alert
+          </button>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <a href="../crash-results/CrashResults.html" class="px-gutter-sm py-gutter-xs bg-error-container text-on-error-container border border-error rounded-sm font-label text-label-md uppercase">
+            Sim Crash
+          </a>
+          <a href="../victory-results/VictoryResults.html" class="px-gutter-sm py-gutter-xs bg-success text-on-success rounded-sm font-label text-label-md uppercase">
+            Sim Finish
+          </a>
+        </div>
+      </div>
+
+      <!-- Desktop Row: Keyboard Hints (Left) + Speedometer (Right) -->
+      <div class="flex items-end justify-between gap-gutter-md">
+        <!-- Desktop Keyboard Hints -->
+        <div class="hidden md:flex items-center gap-gutter-md px-gutter-md py-gutter-sm bg-surface-container-lowest/90 border border-outline-variant rounded">
+          <div class="flex items-center gap-gutter-xs">
+            <kbd class="px-gutter-xs py-0.5 bg-surface-container-high border border-outline-variant rounded-sm font-mono text-mono-md text-on-surface">A / D</kbd>
+            <span class="font-label text-label-md text-on-surface-variant uppercase">or ← → Steer</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <kbd class="px-gutter-xs py-0.5 bg-surface-container-high border border-outline-variant rounded-sm font-mono text-mono-md text-on-surface">W / ↑</kbd>
+            <span class="font-label text-label-md text-on-surface-variant uppercase">Accel</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <kbd class="px-gutter-xs py-0.5 bg-surface-container-high border border-outline-variant rounded-sm font-mono text-mono-md text-on-surface">S / ↓</kbd>
+            <span class="font-label text-label-md text-on-surface-variant uppercase">Brake</span>
+          </div>
+        </div>
+
+        <!-- Speedometer (KM/H) -->
+        <div class="ml-auto px-gutter-lg py-gutter-sm bg-surface-container-lowest/90 border border-outline-variant rounded flex items-center gap-gutter-sm">
+          <span id="hud-speed" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums">284</span>
+          <span class="font-headline text-headline-sm text-primary uppercase">KM/H</span>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Controls (Large Left/Right Steering + Brake) -->
+      <div class="grid grid-cols-3 gap-gutter-sm md:hidden">
+        <button type="button" aria-label="Steer Left" class="min-h-[68px] bg-surface-container-lowest/90 border border-outline-variant rounded flex items-center justify-center active:bg-primary active:text-on-primary">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">chevron_left</span>
+        </button>
+        <button type="button" aria-label="Brake" class="min-h-[68px] bg-error-container/90 text-on-error-container border border-error rounded flex flex-col items-center justify-center active:bg-error active:text-on-error">
+          <span class="font-label text-label-lg uppercase">Brake</span>
+        </button>
+        <button type="button" aria-label="Steer Right" class="min-h-[68px] bg-surface-container-lowest/90 border border-outline-variant rounded flex items-center justify-center active:bg-primary active:text-on-primary">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var cams = ['Chase Cam', 'Hood Cam', 'Bumper Cam'];
+      var camIdx = 0;
+      var camBtn = document.getElementById('cam-switch-btn');
+      var camLabel = document.getElementById('cam-mode-label');
+      if (camBtn) {
+        camBtn.addEventListener('click', function () {
+          camIdx = (camIdx + 1) % cams.length;
+          camLabel.textContent = cams[camIdx];
+        });
+      }
+
+      var score = 48350;
+      var combo = 4;
+      var scoreEl = document.getElementById('hud-score');
+      var comboEl = document.getElementById('hud-combo');
+      var nearMissBanner = document.getElementById('feedback-near-miss');
+      var finishBanner = document.getElementById('feedback-finish');
+
+      document.getElementById('sim-nearmiss').addEventListener('click', function () {
+        combo += 1;
+        score += 500 * combo;
+        scoreEl.textContent = score.toLocaleString();
+        comboEl.textContent = 'x' + combo;
+        nearMissBanner.querySelector('span:last-child').textContent = 'Near Miss! +' + (500 * combo) + ' · Combo x' + combo;
+        nearMissBanner.hidden = false;
+      });
+
+      document.getElementById('sim-finish-warn').addEventListener('click', function () {
+        finishBanner.hidden = !finishBanner.hidden;
+        document.getElementById('hud-dist').textContent = finishBanner.hidden ? '2.4 KM' : '0.4 KM';
+        document.getElementById('hud-progress').style.width = finishBanner.hidden ? '80%' : '96%';
+      });
+    })();
+  </script>
+
+
+</body></html>

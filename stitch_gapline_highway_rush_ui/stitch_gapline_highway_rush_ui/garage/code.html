@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garage — GAPLINE: HIGHWAY RUSH</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF5708',
+        'on-primary': '#121316',
+        'primary-container': '#D54600',
+        'on-primary-container': '#080708',
+        'secondary': '#E3E0DA',
+        'on-secondary': '#121316',
+        'secondary-container': '#272930',
+        'on-secondary-container': '#F4F1EC',
+        'tertiary': '#69AFFF',
+        'on-tertiary': '#001C37',
+        'tertiary-container': '#004880',
+        'on-tertiary-container': '#D2E4FF',
+        'surface': '#121316',
+        'surface-dim': '#0B0C0E',
+        'surface-bright': '#32353E',
+        'surface-container-lowest': '#0B0C0E',
+        'surface-container-low': '#18191D',
+        'surface-container': '#1E2025',
+        'surface-container-high': '#272930',
+        'surface-container-highest': '#32353E',
+        'on-surface': '#F4F1EC',
+        'on-surface-variant': '#B4B0A8',
+        'outline': '#6E717A',
+        'outline-variant': '#2E3038',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1002',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../main-menu/MainMenu.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md bg-surface-container text-on-surface border border-outline-variant rounded font-label uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">Garage</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-container-low border border-outline-variant rounded">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Unlocked</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">4 / 9</span>
+        </div>
+        <a href="../countdown/Countdown.html" id="garage-continue-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md sm:px-gutter-lg bg-primary text-on-primary rounded font-label uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Continue</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Garage Workspace -->
+    <main class="w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: Large Car Preview + Specs + Customization (7 cols) -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <!-- Large Car Preview Stage -->
+        <div class="relative w-full aspect-video bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+          <img id="car-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB7vXN-ZKzhFSPjyYJeoJJ1yNErak_aUIEtmLQUb1qhLLI67sOwrDzyf3ZgZ5crFy2fMc8TFER3A1pZrvTf1LWUGIxZU2f4MYn7hm_8oCFCWRUClHfwdEhYxQT5u3LVVcSalVvQhMr2juTf-PvFHLeXlpNtGE2ksMXb8ehPXNaFzFvIbMfeNSutSRZK-cXatL2Re1PTfosum5OcjOZo3MU2Rgq3FnqPwbSkEvnoTTBU0ihSm3IJ" alt="Apex GT-R in dark motorsport garage" class="w-full h-full object-cover">
+          <div class="absolute inset-x-0 bottom-0 p-gutter-md bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/75 to-transparent flex flex-wrap items-end justify-between gap-gutter-sm">
+            <div>
+              <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+                <span id="car-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-lowest text-on-surface border border-primary rounded-sm font-label text-label-md uppercase">Selected</span>
+                <span id="car-class-label" class="font-mono text-mono-md text-on-surface-variant uppercase">GT1 · RWD</span>
+              </div>
+              <h2 id="car-detail-name" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-headline-lg text-on-surface uppercase">Apex GT-R</h2>
+            </div>
+            <p id="car-unlock-hint" class="font-body text-body-md text-on-surface-variant hidden">Unlock at 250,000 Career Score</p>
+          </div>
+        </div>
+
+        <!-- Telemetry Stats Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Top Speed</span>
+            <span id="stat-speed" class="font-headline text-headline-md text-on-surface tabular-nums">334 KM/H</span>
+            <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+              <div id="bar-speed" class="h-full bg-primary" style="width: 84%"></div>
+            </div>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Accel 0-100</span>
+            <span id="stat-accel" class="font-headline text-headline-md text-on-surface tabular-nums">2.7 S</span>
+            <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+              <div id="bar-accel" class="h-full bg-primary" style="width: 80%"></div>
+            </div>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Handling</span>
+            <span id="stat-handling" class="font-headline text-headline-md text-on-surface tabular-nums">88 / 100</span>
+            <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+              <div id="bar-handling" class="h-full bg-primary" style="width: 88%"></div>
+            </div>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Aero Stability</span>
+            <span id="stat-aero" class="font-headline text-headline-md text-on-surface tabular-nums">82 / 100</span>
+            <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+              <div id="bar-aero" class="h-full bg-primary" style="width: 82%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customization: Paint Color & Wheels -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Paint Finish</span>
+              <span id="paint-label" class="font-label text-label-md text-on-surface uppercase">Carbon Matte</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="radiogroup" aria-label="Paint Finish">
+              <button type="button" data-paint="Carbon Matte" class="paint-btn w-10 h-10 rounded bg-surface-container-highest border-2 border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Carbon Matte" aria-checked="true"></button>
+              <button type="button" data-paint="Racing Orange" class="paint-btn w-10 h-10 rounded bg-primary border border-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Racing Orange" aria-checked="false"></button>
+              <button type="button" data-paint="Titanium White" class="paint-btn w-10 h-10 rounded bg-secondary border border-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Titanium White" aria-checked="false"></button>
+              <button type="button" data-paint="Cobalt Telemetry" class="paint-btn w-10 h-10 rounded bg-tertiary border border-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Cobalt Telemetry" aria-checked="false"></button>
+              <button type="button" data-paint="Obsidian Night" class="paint-btn w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Obsidian Night" aria-checked="false"></button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Wheel Spec</span>
+              <span id="wheel-label" class="font-label text-label-md text-on-surface uppercase">Forged 5-Spoke</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-xs" role="radiogroup" aria-label="Wheel Spec">
+              <button type="button" data-wheel="Forged 5-Spoke" class="wheel-btn min-h-[40px] px-gutter-sm bg-surface-container border border-primary text-on-surface rounded font-label text-label-md uppercase">5-Spoke</button>
+              <button type="button" data-wheel="Aero Disc" class="wheel-btn min-h-[40px] px-gutter-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant rounded font-label text-label-md uppercase hover:border-outline">Aero Disc</button>
+              <button type="button" data-wheel="Mesh Satin" class="wheel-btn min-h-[40px] px-gutter-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant rounded font-label text-label-md uppercase hover:border-outline">Mesh</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: 9-Car Fleet Roster (5 cols) -->
+      <section class="lg:col-span-5 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface uppercase">Vehicle Roster (9)</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Tap to Inspect</span>
+        </div>
+
+        <div id="car-roster" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-sm">
+          <!-- Populated & interactive via script below -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="859817ad574795de===../../images/car_apex_gt.jpg|||d1d429abd475aa88===../../images/car_spectre_rs.jpg|||50f620837aee2579===../../images/car_vortex_ev.jpg|||9541bf6fa8036332===../../images/car_monolith_v8.jpg|||859817ad574795de===../../images/car_apex_gt.jpg|||d1d429abd475aa88===../../images/car_spectre_rs.jpg|||50f620837aee2579===../../images/car_vortex_ev.jpg|||9541bf6fa8036332===../../images/car_monolith_v8.jpg|||43f8d728e3643698===../../images/garage_showroom_bay.jpg">
+    (function () {
+      var cars = [
+        { id: 'apex', name: 'Apex GT-R', cls: 'GT1 · RWD', status: 'selected', speed: '334 KM/H', speedPct: 84, accel: '2.7 S', accelPct: 80, handling: '88 / 100', handlingPct: 88, aero: '82 / 100', aeroPct: 82, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB7vXN-ZKzhFSPjyYJeoJJ1yNErak_aUIEtmLQUb1qhLLI67sOwrDzyf3ZgZ5crFy2fMc8TFER3A1pZrvTf1LWUGIxZU2f4MYn7hm_8oCFCWRUClHfwdEhYxQT5u3LVVcSalVvQhMr2juTf-PvFHLeXlpNtGE2ksMXb8ehPXNaFzFvIbMfeNSutSRZK-cXatL2Re1PTfosum5OcjOZo3MU2Rgq3FnqPwbSkEvnoTTBU0ihSm3IJ', hint: '' },
+        { id: 'spectre', name: 'Spectre RS', cls: 'TRACK · RWD', status: 'available', speed: '348 KM/H', speedPct: 89, accel: '2.5 S', accelPct: 85, handling: '91 / 100', handlingPct: 91, aero: '89 / 100', aeroPct: 89, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBLrr_IF4JE0bRPTd5WPa4QWktXWdx_-yrzWCrz_3UwEjjNoZGulGjkR_AUQxCCie0VjbOdiccwEUX819bLCpZQBO5bofy_Y-tDukVjlqEiZE45z-8y1XFw_4RBzBB7-g4WSsysmlUIA1cW3DkKkiem1KyvDYzn-516nuzTKIT6aG50oTmhESnJ5TYvkxyHP1hqpOh4oHdzIih2Ig8e_nPwFpbr9oIdef50bx8XRl2liWy_jgJ98jLt', hint: '' },
+        { id: 'vortex', name: 'Vortex EV', cls: 'HYPER · AWD', status: 'available', speed: '356 KM/H', speedPct: 92, accel: '1.9 S', accelPct: 96, handling: '86 / 100', handlingPct: 86, aero: '90 / 100', aeroPct: 90, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkbqHHubTVEs0iclJcimNdB6BpTyETmD8MwQhQTlJFB_yeUQk08XKYlOI2HMNEb3OvmipHWsKe5bSXBX_JQR2YTB4zBBjhAS_Y94o7a3Dl12GpdHwT0d5aQ1h93x4vaU6ANaoDAjDQwCbfNodc72cpzKlnKEAfbA6e9Dpo8-cCvAkxEdi1pija9tkzQ111kFwOBlDOVhzw1Aoz0D0eOqs9m9bVMadxkNt_jpUkRyoGcQ-_sLNmgXzi', hint: '' },
+        { id: 'monolith', name: 'Monolith V8', cls: 'MUSCLE · RWD', status: 'available', speed: '328 KM/H', speedPct: 81, accel: '2.9 S', accelPct: 76, handling: '79 / 100', handlingPct: 79, aero: '77 / 100', aeroPct: 77, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBm8YBmEzG2aDfYZeHzwwIrpogDP4QOFtoSBFJb7an92o7hAxWOCy4Aa2Yo_rle3UeZUf-cLPOYmsnEp98OEZsUwi_0rc5gtEvO-BahoXJFz0GV7s5AMm7c8nIV8qSeo9gI1GBhmI7gk7lrAzUtPi1urQrWpl_TZD5QTTKe5KR0AkAlEMg8A68UImry66JJ_eykLFKGzArcQg7Dn_gndsHiSs_SBDDimtJAlQgtD26oreOCGGFbhvTWHw', hint: '' },
+        { id: 'kestrel', name: 'Kestrel GT3', cls: 'ENDURANCE · RWD', status: 'locked', speed: '362 KM/H', speedPct: 94, accel: '2.4 S', accelPct: 88, handling: '94 / 100', handlingPct: 94, aero: '95 / 100', aeroPct: 95, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB7vXN-ZKzhFSPjyYJeoJJ1yNErak_aUIEtmLQUb1qhLLI67sOwrDzyf3ZgZ5crFy2fMc8TFER3A1pZrvTf1LWUGIxZU2f4MYn7hm_8oCFCWRUClHfwdEhYxQT5u3LVVcSalVvQhMr2juTf-PvFHLeXlpNtGE2ksMXb8ehPXNaFzFvIbMfeNSutSRZK-cXatL2Re1PTfosum5OcjOZo3MU2Rgq3FnqPwbSkEvnoTTBU0ihSm3IJ', hint: 'Unlock at 250,000 Career Score' },
+        { id: 'tempest', name: 'Tempest Proto', cls: 'LMP · AWD', status: 'locked', speed: '374 KM/H', speedPct: 96, accel: '2.1 S', accelPct: 92, handling: '95 / 100', handlingPct: 95, aero: '96 / 100', aeroPct: 96, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBLrr_IF4JE0bRPTd5WPa4QWktXWdx_-yrzWCrz_3UwEjjNoZGulGjkR_AUQxCCie0VjbOdiccwEUX819bLCpZQBO5bofy_Y-tDukVjlqEiZE45z-8y1XFw_4RBzBB7-g4WSsysmlUIA1cW3DkKkiem1KyvDYzn-516nuzTKIT6aG50oTmhESnJ5TYvkxyHP1hqpOh4oHdzIih2Ig8e_nPwFpbr9oIdef50bx8XRl2liWy_jgJ98jLt', hint: 'Win 5 Quick Races' },
+        { id: 'meridian', name: 'Meridian RS', cls: 'GT2 · AWD', status: 'locked', speed: '342 KM/H', speedPct: 87, accel: '2.6 S', accelPct: 83, handling: '89 / 100', handlingPct: 89, aero: '85 / 100', aeroPct: 85, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkbqHHubTVEs0iclJcimNdB6BpTyETmD8MwQhQTlJFB_yeUQk08XKYlOI2HMNEb3OvmipHWsKe5bSXBX_JQR2YTB4zBBjhAS_Y94o7a3Dl12GpdHwT0d5aQ1h93x4vaU6ANaoDAjDQwCbfNodc72cpzKlnKEAfbA6e9Dpo8-cCvAkxEdi1pija9tkzQ111kFwOBlDOVhzw1Aoz0D0eOqs9m9bVMadxkNt_jpUkRyoGcQ-_sLNmgXzi', hint: 'Chain 15 Near Misses in One Run' },
+        { id: 'obsidian', name: 'Obsidian V12', cls: 'HYPER · RWD', status: 'locked', speed: '382 KM/H', speedPct: 98, accel: '2.2 S', accelPct: 91, handling: '87 / 100', handlingPct: 87, aero: '92 / 100', aeroPct: 92, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBm8YBmEzG2aDfYZeHzwwIrpogDP4QOFtoSBFJb7an92o7hAxWOCy4Aa2Yo_rle3UeZUf-cLPOYmsnEp98OEZsUwi_0rc5gtEvO-BahoXJFz0GV7s5AMm7c8nIV8qSeo9gI1GBhmI7gk7lrAzUtPi1urQrWpl_TZD5QTTKe5KR0AkAlEMg8A68UImry66JJ_eykLFKGzArcQg7Dn_gndsHiSs_SBDDimtJAlQgtD26oreOCGGFbhvTWHw', hint: 'Reach 50 KM in Endless Highway' },
+        { id: 'solis', name: 'Solis Track', cls: 'APEX · AWD', status: 'locked', speed: '390 KM/H', speedPct: 100, accel: '1.8 S', accelPct: 100, handling: '98 / 100', handlingPct: 98, aero: '98 / 100', aeroPct: 98, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBJ8BJBOngnYQZkSBkO63DLMMww10pxJDlkvjabhHg4WgBrrr9YeD-zAQlWez1ZYs1tFlquHyw8W_nuBh1SgDntRRrW6chTX-IqSn4jb8lO3QO92Gflid69sSPflzPUtmACkmwVazAEXgb3z2B0H5mIu1QqDP3JgRs1ASAP9lfoM9ivl6NJOw14GuCo7NnQ5pvSVXpexgVqj5F3VEzZj8cuS2k7Gq0ibBjmngyldN1_ICoyFaeSIcgAERNh6zm2', hint: 'Earn Gold Medal on Coastal Dusk' }
+      ];
+
+      var selectedId = 'apex';
+      try {
+        var saved = localStorage.getItem('gapline_selected_car');
+        if (saved) {
+          var found = cars.find(function (c) { return c.name === saved; });
+          if (found && found.status !== 'locked') selectedId = found.id;
+        }
+      } catch (e) {}
+
+      var rosterEl = document.getElementById('car-roster');
+      var previewImg = document.getElementById('car-preview-img');
+      var detailName = document.getElementById('car-detail-name');
+      var classLabel = document.getElementById('car-class-label');
+      var statusBadge = document.getElementById('car-status-badge');
+      var unlockHint = document.getElementById('car-unlock-hint');
+      var continueBtn = document.getElementById('garage-continue-btn');
+
+      function renderDetail(car) {
+        previewImg.src = car.img;
+        previewImg.alt = car.name + ' studio preview';
+        detailName.textContent = car.name;
+        classLabel.textContent = car.cls;
+        document.getElementById('stat-speed').textContent = car.speed;
+        document.getElementById('bar-speed').style.width = car.speedPct + '%';
+        document.getElementById('stat-accel').textContent = car.accel;
+        document.getElementById('bar-accel').style.width = car.accelPct + '%';
+        document.getElementById('stat-handling').textContent = car.handling;
+        document.getElementById('bar-handling').style.width = car.handlingPct + '%';
+        document.getElementById('stat-aero').textContent = car.aero;
+        document.getElementById('bar-aero').style.width = car.aeroPct + '%';
+
+        if (car.status === 'locked') {
+          statusBadge.textContent = 'Locked';
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-sm font-label text-label-md uppercase';
+          unlockHint.textContent = car.hint;
+          unlockHint.classList.remove('hidden');
+          continueBtn.setAttribute('aria-disabled', 'true');
+          continueBtn.classList.add('opacity-50', 'pointer-events-none');
+        } else {
+          var isSelected = car.id === selectedId;
+          statusBadge.textContent = isSelected ? 'Selected' : 'Available';
+          statusBadge.className = isSelected
+            ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-lowest text-on-surface border border-primary rounded-sm font-label text-label-md uppercase'
+            : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-success text-on-success rounded-sm font-label text-label-md uppercase';
+          unlockHint.classList.add('hidden');
+          continueBtn.removeAttribute('aria-disabled');
+          continueBtn.classList.remove('opacity-50', 'pointer-events-none');
+        }
+      }
+
+      function renderRoster(activeInspectId) {
+        rosterEl.innerHTML = '';
+        cars.forEach(function (car) {
+          var isSelected = car.id === selectedId;
+          var isInspected = car.id === activeInspectId;
+          var isLocked = car.status === 'locked';
+
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.setAttribute('data-component-id', 'card-interactive-2');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'interactive');
+          card.className = 'w-full text-left p-gutter-md rounded border transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ' +
+            (isInspected ? 'bg-surface-container border-primary' : 'bg-surface-container-low border-outline-variant hover:bg-surface-container hover:border-outline');
+
+          var badgeClass = isLocked
+            ? 'bg-surface-container-high text-on-surface-variant border border-outline-variant'
+            : (isSelected ? 'bg-primary text-on-primary' : 'bg-surface-container-highest text-on-surface');
+          var badgeText = isLocked ? 'Locked' : (isSelected ? 'Selected' : 'Available');
+
+          card.innerHTML =
+            '<div class="flex flex-col gap-gutter-xs">' +
+              '<span class="font-headline text-headline-sm text-on-surface uppercase">' + car.name + '</span>' +
+              '<span class="font-mono text-mono-md text-on-surface-variant">' + car.speed + ' · ' + car.cls + '</span>' +
+            '</div>' +
+            '<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md uppercase ' + badgeClass + '">' +
+              (isLocked ? '<span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>' : '') +
+              badgeText +
+            '</span>';
+
+          card.addEventListener('click', function () {
+            if (!isLocked) {
+              selectedId = car.id;
+              try { localStorage.setItem('gapline_selected_car', car.name); } catch (e) {}
+            }
+            renderDetail(car);
+            renderRoster(car.id);
+          });
+
+          rosterEl.appendChild(card);
+        });
+      }
+
+      var initialCar = cars.find(function (c) { return c.id === selectedId; }) || cars[0];
+      renderDetail(initialCar);
+      renderRoster(initialCar.id);
+
+      document.querySelectorAll('.paint-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.paint-btn').forEach(function (b) {
+            b.classList.remove('border-2', 'border-primary');
+            b.classList.add('border', 'border-outline-variant');
+            b.setAttribute('aria-checked', 'false');
+          });
+          btn.classList.remove('border', 'border-outline-variant');
+          btn.classList.add('border-2', 'border-primary');
+          btn.setAttribute('aria-checked', 'true');
+          document.getElementById('paint-label').textContent = btn.getAttribute('data-paint');
+        });
+      });
+
+      document.querySelectorAll('.wheel-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.wheel-btn').forEach(function (b) {
+            b.className = 'wheel-btn min-h-[40px] px-gutter-sm bg-surface-container-lowest border border-outline-variant text-on-surface-variant rounded font-label text-label-md uppercase hover:border-outline';
+          });
+          btn.className = 'wheel-btn min-h-[40px] px-gutter-sm bg-surface-container border border-primary text-on-surface rounded font-label text-label-md uppercase';
+          document.getElementById('wheel-label').textContent = btn.getAttribute('data-wheel');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
